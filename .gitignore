@@ -14,3 +14,10 @@ data/clips/
 __pycache__/
 *.pyc
 .venv/
+# cloudflare-host local/build artifacts & secrets
+cloudflare-host/node_modules/
+cloudflare-host/.wrangler/
+cloudflare-host/.dev.vars
+*.pem
+*.key
+.tmp_*

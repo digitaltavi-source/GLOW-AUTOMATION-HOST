@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "glow-auto-host",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "glow-auto-host-db",
+      "database_id": "a004ecd2-5f83-4156-858e-592007bab19b"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "VERIFY_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    },
+    {
+      "name": "MCP_LIMITER",
+      "namespace_id": "1002",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    },
+    {
+      "name": "ADMIN_LIMITER",
+      "namespace_id": "1003",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    },
+    {
+      "name": "JOBS_LIMITER",
+      "namespace_id": "1004",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "SERVICE_NAME": "glow-auto-host",
+    "SERVICE_VERSION": "0.2.0",
+    "DEPLOY_NONCE": "c12",
+    "LEASE_KID": "glow-host-ed25519-v1",
+    "LEASE_ED25519_PUBLIC_JWK": "{\"key_ops\":[\"verify\"],\"ext\":true,\"alg\":\"Ed25519\",\"kty\":\"OKP\",\"crv\":\"Ed25519\",\"x\":\"ff03dx33Yfdu_keYb-F8MNgo5UWzk1oDT2XEpWqTNpo\",\"kid\":\"glow-host-ed25519-v1\"}"
+  }
+}

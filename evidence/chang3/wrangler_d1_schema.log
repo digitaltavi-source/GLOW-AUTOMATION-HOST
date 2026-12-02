@@ -1,0 +1,49 @@
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Resource location: remote 
+
+🌀 Executing on remote database glow-auto-host-db (a004ecd2-5f83-4156-858e-592007bab19b):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+Note: if the execution fails to complete, your DB will return to its original state and you can safely retry.
+├ Checking if file needs uploading
+│
+├ 🌀 Uploading a004ecd2-5f83-4156-858e-592007bab19b.cc3db473e4b22ef3.sql
+│ 🌀 Uploading complete.
+│
+🌀 Starting import...
+🌀 Processed 9 queries.
+🚣 Executed 9 queries in 2.57ms (14 rows read, 18 rows written)
+   Database is currently at bookmark 00000000-0000000c-00005135-372dda6daadb6706b637e5a14a6a51ab.
+[
+  {
+    "results": [
+      {
+        "Total queries executed": 9,
+        "Rows read": 14,
+        "Rows written": 18,
+        "Database size (MB)": "0.06"
+      }
+    ],
+    "success": true,
+    "finalBookmark": "00000000-0000000c-00005135-372dda6daadb6706b637e5a14a6a51ab",
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 2.5715
+      },
+      "duration": 2.5715,
+      "changes": 1,
+      "last_row_id": 1,
+      "changed_db": true,
+      "size_after": 61440,
+      "rows_read": 14,
+      "rows_written": 18,
+      "num_tables": 4,
+      "total_attempts": 1
+    }
+  }
+]

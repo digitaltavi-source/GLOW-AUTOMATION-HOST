@@ -1,0 +1,45 @@
+========================================================================
+GLOW AUTOMATION HOST — CHẶNG 3 LIVE ACCEPTANCE SUMMARY (CLOUDFLARE FREE)
+========================================================================
+Command ID   : BUILDER-CMD-GLOW-AUTO-CHANG3-HOST-20261202
+Generated UTC: 2026-12-02T17:05:23Z
+Branch       : feat/chang3-host-cloudflare (from clean main 22bda4feb5d3)
+Worker URL   : https://glow-auto-host.vernon-luan84.workers.dev (Version: 6baf7e94-3fb2-4c57-a82e-b573f567d8d4)
+Bundle Size  : 44.55 KiB upload / 9.42 KiB gzip (0 runtime dependencies)
+D1 Database  : glow-auto-host-db (ID: a004ecd2-5f83-4156-858e-592007bab19b, Region: APAC/SIN)
+Cost / Card  : $0 USD | 0 credit-card prompts
+
+------------------------------------------------------------------------
+1. LIVE ACCEPTANCE GATES (§3.1 – §3.7)
+------------------------------------------------------------------------
+  §3.1 License Lifecycle : PASS (demo K1 machine-A ok -> machine-B machine_mismatch -> revoke -> revoked; test K2 multi-machine ok; K1 audit=5 rows)
+  §3.2 Global Kill-Switch: PASS (OFF->allow=true | ON->allow=false,reason=revoked,kill_switch=true | OFF->allow=true)
+  §3.3 Ed25519 + Grace   : PASS (0-network Ed25519 valid, TTL=86400s, 1-char tamper rejected; real LicenseClient online ALLOW 0600 -> offline UNREACHABLE_GRACE -> immediate cache wipe on revoke & kill-switch)
+  §3.4 MCP E2E Stateless : PASS (2026-07-28->2025-11-25, 2025-11-25->2025-11-25, tools=['ping', 'host_status', 'fetch_result'], GET /mcp->405)
+  §3.5 Pull Queue Atomic : PASS (empty poll rows_read=0 before & 0 after; idempotency replay=true; 3/3 concurrent 2-client claim rounds exact 1 winner; receipt+MCP fetch_result OK; video/mp4->415)
+  §3.6 CPU & GraphQL     : PASS (tail cold n=32 p50=1ms p95=2ms max=4ms | warm n=18 p50=0ms p95=1ms max=1ms | GraphQL bench cpuP90=2.385ms cpuP99=4.330ms | overall cpuP90=4.188ms, 0 errors)
+  §3.7 D1 Time Travel    : PASS (bookmark 00000004-00000002-00005135-9e61c342df9bd90a005a0f779bdeea96 captured -> DELETE -> RESTORE verified active -> probe revoked, active_keys=0)
+
+------------------------------------------------------------------------
+2. D1 INDEXED-ONLY & RATE LIMITING / WAF (§2.7)
+------------------------------------------------------------------------
+  EXPLAIN QUERY PLAN : 14/14 SEARCH USING INDEX / INTEGER PRIMARY KEY (0 SCAN)
+  D1 24h Settled     : readQueries=145, writeQueries=119, rowsRead=280, rowsWritten=360 (wrangler d1 info == GraphQL)
+  Native ratelimits  : 4/4 LIVE on Free $0 (VERIFY 30/60s, MCP 60/60s, ADMIN 30/60s, JOBS 60/60s) + in-Worker security headers & 8KB/64KB/415 guards
+  Zone WAF Note      : Account has 1 zone (herivastudio.com); Zone WAF applies only to custom-domain routes, not *.workers.dev.
+
+------------------------------------------------------------------------
+3. STATIC UI BUNDLE (§1.4) & OPEN SPIKE QUESTIONS (§4.3)
+------------------------------------------------------------------------
+  UI Zip Bundle      : host-ui/dist/glow-auto-host-ui-v0.2.0.zip (6269 bytes)
+  UI Zip SHA-256     : 40e75e5bbd4da158cf503c6e73b4d14ef548f368b136276d6c741c51b4be1d59
+  Hostinger Status   : READY_WAITING_FOR_BOO_HPANEL_UPLOAD (guide: host-ui/HOSTINGER_UPLOAD_STEPS.md)
+  F-V2-02 (191s 000) : Client-side VNPT->Anycast TLS stall (time_connect=0.433s, time_appconnect=0.0, cf-ray empty, 0 Worker errors); mitigated by timeout + idempotency + 24h Ed25519 lease.
+  F-V2-08 (GQL Unit) : GraphQL cpuTimeP* is in MICROSECONDS (us); divide by 1000 for ms (proven across Spike W1/W2 & Chặng 3 bench: 2385 us = 2.385 ms).
+
+------------------------------------------------------------------------
+4. DASHBOARD VERIFICATION URLS FOR KIT
+------------------------------------------------------------------------
+  Workers Metrics : https://dash.cloudflare.com/f0bb98544055e7b6534d7c221cad25ee/workers/services/view/glow-auto-host/production/metrics
+  D1 Metrics      : https://dash.cloudflare.com/f0bb98544055e7b6534d7c221cad25ee/workers/d1/databases/a004ecd2-5f83-4156-858e-592007bab19b/metrics
+========================================================================

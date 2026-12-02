@@ -1,0 +1,268 @@
+{
+  "empty_poll_before": {
+    "status": 200,
+    "ms": 2444.89,
+    "headers": {
+      "cf-ray": "a63bdfca1e872102-HKG",
+      "x-glow-isolate-id": "71ae887f",
+      "x-glow-isolate-seq": "9",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "job": null,
+      "d1_meta": {
+        "rows_read": 0,
+        "rows_written": 0,
+        "duration_ms": 0.1221
+      }
+    }
+  },
+  "submit_initial": {
+    "status": 201,
+    "ms": 3561.94,
+    "headers": {
+      "cf-ray": "a63bdfd9680206ff-HKG",
+      "x-glow-isolate-id": "3cd937ed",
+      "x-glow-isolate-seq": "5",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "idempotent_replay": false,
+      "job": {
+        "job_id": "job_b20f4dcae99f0241f9a890d7",
+        "idempotency_key": "chang3-idem-1796230685",
+        "key_prefix": "abfdf21d",
+        "status": "QUEUED",
+        "payload": {
+          "task": "flow_clip",
+          "scene": "chang3-demo-01",
+          "max_credits": 10
+        },
+        "claimed_by": null,
+        "receipt": null,
+        "created_at": "2026-12-02T16:58:08Z",
+        "updated_at": "2026-12-02T16:58:08Z"
+      }
+    }
+  },
+  "submit_duplicate": {
+    "status": 200,
+    "ms": 1442.44,
+    "headers": {
+      "cf-ray": "a63bdfef98095de1-HKG",
+      "x-glow-isolate-id": "71ae887f",
+      "x-glow-isolate-seq": "10",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "idempotent_replay": true,
+      "job": {
+        "job_id": "job_b20f4dcae99f0241f9a890d7",
+        "idempotency_key": "chang3-idem-1796230685",
+        "key_prefix": "abfdf21d",
+        "status": "QUEUED",
+        "payload": {
+          "task": "flow_clip",
+          "scene": "chang3-demo-01",
+          "max_credits": 10
+        },
+        "claimed_by": null,
+        "receipt": null,
+        "created_at": "2026-12-02T16:58:08Z",
+        "updated_at": "2026-12-02T16:58:08Z"
+      }
+    }
+  },
+  "concurrent_claim_rounds": [
+    {
+      "round": 1,
+      "target_job_id": "job_b20f4dcae99f0241f9a890d7",
+      "winner_claimed_by": "agent-beta-r1",
+      "loser_job": null,
+      "winner_d1_meta": {
+        "rows_read": 4,
+        "rows_written": 2,
+        "duration_ms": 0.3621
+      },
+      "loser_d1_meta": {
+        "rows_read": 2,
+        "rows_written": 0,
+        "duration_ms": 0.2911
+      }
+    },
+    {
+      "round": 2,
+      "target_job_id": "job_c83dd2f52a1fb52c846914a7",
+      "winner_claimed_by": "agent-beta-r2",
+      "loser_job": null,
+      "winner_d1_meta": {
+        "rows_read": 4,
+        "rows_written": 2,
+        "duration_ms": 0.2984
+      },
+      "loser_d1_meta": {
+        "rows_read": 0,
+        "rows_written": 0,
+        "duration_ms": 0.1016
+      }
+    },
+    {
+      "round": 3,
+      "target_job_id": "job_285e43e548c1433ba0f2dba6",
+      "winner_claimed_by": "agent-beta-r3",
+      "loser_job": null,
+      "winner_d1_meta": {
+        "rows_read": 4,
+        "rows_written": 2,
+        "duration_ms": 0.3331
+      },
+      "loser_d1_meta": {
+        "rows_read": 2,
+        "rows_written": 0,
+        "duration_ms": 0.392
+      }
+    }
+  ],
+  "post_receipt": {
+    "status": 200,
+    "ms": 2270.11,
+    "headers": {
+      "cf-ray": "a63be06768787a89-HKG",
+      "x-glow-isolate-id": "a32ae824",
+      "x-glow-isolate-seq": "7",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "job": {
+        "job_id": "job_b20f4dcae99f0241f9a890d7",
+        "idempotency_key": "chang3-idem-1796230685",
+        "key_prefix": "abfdf21d",
+        "status": "DONE",
+        "payload": {
+          "task": "flow_clip",
+          "scene": "chang3-demo-01",
+          "max_credits": 10
+        },
+        "claimed_by": "agent-beta-r1",
+        "receipt": {
+          "local_path": "output/demo_clip_01.mp4",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verify": {
+            "ok": true,
+            "duration_s": 8
+          },
+          "error": null,
+          "meta": null
+        },
+        "created_at": "2026-12-02T16:58:08Z",
+        "updated_at": "2026-12-02T16:58:29Z"
+      }
+    }
+  },
+  "get_job": {
+    "status": 200,
+    "ms": 2254.1,
+    "headers": {
+      "cf-ray": "a63be09c8bb6108e-HKG",
+      "x-glow-isolate-id": "643bb0c4",
+      "x-glow-isolate-seq": "3",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "job": {
+        "job_id": "job_b20f4dcae99f0241f9a890d7",
+        "idempotency_key": "chang3-idem-1796230685",
+        "key_prefix": "abfdf21d",
+        "status": "DONE",
+        "payload": {
+          "task": "flow_clip",
+          "scene": "chang3-demo-01",
+          "max_credits": 10
+        },
+        "claimed_by": "agent-beta-r1",
+        "receipt": {
+          "local_path": "output/demo_clip_01.mp4",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "verify": {
+            "ok": true,
+            "duration_s": 8
+          },
+          "error": null,
+          "meta": null
+        },
+        "created_at": "2026-12-02T16:58:08Z",
+        "updated_at": "2026-12-02T16:58:29Z"
+      }
+    }
+  },
+  "mcp_fetch_result": {
+    "status": 200,
+    "ms": 1787.09,
+    "headers": {
+      "cf-ray": "a63be0aaafa5094e-HKG",
+      "x-glow-isolate-id": "eb7cdbe9",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"job\":{\"job_id\":\"job_b20f4dcae99f0241f9a890d7\",\"idempotency_key\":\"chang3-idem-1796230685\",\"key_prefix\":\"abfdf21d\",\"status\":\"DONE\",\"payload\":{\"task\":\"flow_clip\",\"scene\":\"chang3-demo-01\",\"max_credits\":10},\"claimed_by\":\"agent-beta-r1\",\"receipt\":{\"local_path\":\"output/demo_clip_01.mp4\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"verify\":{\"ok\":true,\"duration_s\":8},\"error\":null,\"meta\":null},\"created_at\":\"2026-12-02T16:58:08Z\",\"updated_at\":\"2026-12-02T16:58:29Z\"}}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  "empty_poll_after": {
+    "status": 200,
+    "ms": 1889.48,
+    "headers": {
+      "cf-ray": "a63be0b5cc580397-HKG",
+      "x-glow-isolate-id": "3cd937ed",
+      "x-glow-isolate-seq": "8",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "job": null,
+      "d1_meta": {
+        "rows_read": 0,
+        "rows_written": 0,
+        "duration_ms": 0.1501
+      }
+    }
+  },
+  "mp4_reject_415": {
+    "status": 415,
+    "ms": 332.59,
+    "headers": {
+      "cf-ray": "a63be0c18830ddcc-HKG",
+      "x-glow-isolate-id": "4d543c28",
+      "x-glow-isolate-seq": "7",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": false,
+      "error": "unsupported_media_type",
+      "message": "Metadata JSON only; media/binary uploads are rejected at edge."
+    }
+  }
+}

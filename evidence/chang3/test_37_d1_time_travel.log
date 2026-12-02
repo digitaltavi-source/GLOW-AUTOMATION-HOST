@@ -1,0 +1,211 @@
+=== §3.7 D1 TIME TRAVEL LIVE RESTORE PROOF ===
+START_UTC=2026-12-02T17:03:07Z
+--- STEP 1: INSERT PROBE ROW ---
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Resource location: remote 
+
+🌀 Executing on remote database glow-auto-host-db (a004ecd2-5f83-4156-858e-592007bab19b):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 1 command in 0.44ms
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.4396
+      },
+      "duration": 0.4396,
+      "changes": 1,
+      "last_row_id": 10,
+      "changed_db": true,
+      "size_after": 73728,
+      "rows_read": 0,
+      "rows_written": 4,
+      "total_attempts": 1
+    }
+  }
+]
+--- STEP 2: VERIFY PROBE ROW EXISTS (EXPECT 1) ---
+[
+  {
+    "results": [
+      {
+        "key_prefix": "ttprobe0",
+        "label": "chang3-timetravel-probe",
+        "status": "active"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1536
+      },
+      "duration": 0.1536,
+      "changes": 0,
+      "last_row_id": 10,
+      "changed_db": false,
+      "size_after": 73728,
+      "rows_read": 1,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+--- STEP 3: CAPTURE BOOKMARK ---
+{
+  "bookmark": "00000004-00000002-00005135-9e61c342df9bd90a005a0f779bdeea96"
+}
+CAPTURED_BOOKMARK=00000004-00000002-00005135-9e61c342df9bd90a005a0f779bdeea96
+--- STEP 4: DELETE PROBE ROW ---
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Resource location: remote 
+
+🌀 Executing on remote database glow-auto-host-db (a004ecd2-5f83-4156-858e-592007bab19b):
+🌀 To execute on your local development database, remove the --remote flag from your wrangler command.
+🚣 Executed 1 command in 0.13ms
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1281
+      },
+      "duration": 0.1281,
+      "changes": 1,
+      "last_row_id": 10,
+      "changed_db": true,
+      "size_after": 73728,
+      "rows_read": 1,
+      "rows_written": 1,
+      "total_attempts": 1
+    }
+  }
+]
+--- STEP 5: VERIFY PROBE ROW DELETED (EXPECT 0) ---
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1057
+      },
+      "duration": 0.1057,
+      "changes": 0,
+      "last_row_id": 10,
+      "changed_db": false,
+      "size_after": 73728,
+      "rows_read": 0,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+--- STEP 6: RESTORE VIA TIME TRAVEL BOOKMARK ---
+{
+  "bookmark": "00000004-00000002-00005135-9e61c342df9bd90a005a0f779bdeea96",
+  "previous_bookmark": "00000004-ffffffff-00005135-af00a14eb7958363266e5a3f15cc9a27",
+  "message": "Resetting Durable Object to restore database to bookmark: 00000004-00000002-00005135-9e61c342df9bd90a005a0f779bdeea96"
+}
+--- STEP 7: VERIFY PROBE ROW RESTORED (EXPECT 1: active) ---
+[
+  {
+    "results": [
+      {
+        "key_prefix": "ttprobe0",
+        "label": "chang3-timetravel-probe",
+        "status": "active"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1837
+      },
+      "duration": 0.1837,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 73728,
+      "rows_read": 1,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+--- STEP 8: REVOKE PROBE ROW SO ZERO ACTIVE TEST KEYS REMAIN ---
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.1557
+      },
+      "duration": 0.1557,
+      "changes": 1,
+      "last_row_id": 0,
+      "changed_db": true,
+      "size_after": 73728,
+      "rows_read": 1,
+      "rows_written": 1,
+      "total_attempts": 1
+    }
+  },
+  {
+    "results": [
+      {
+        "active_count": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "served_by": "v3-prod",
+      "served_by_region": "APAC",
+      "served_by_colo": "SIN",
+      "served_by_primary": true,
+      "timings": {
+        "sql_duration_ms": 0.08
+      },
+      "duration": 0.08,
+      "changes": 0,
+      "last_row_id": 0,
+      "changed_db": false,
+      "size_after": 73728,
+      "rows_read": 10,
+      "rows_written": 0,
+      "total_attempts": 1
+    }
+  }
+]
+END_UTC=2026-12-02T17:03:56Z

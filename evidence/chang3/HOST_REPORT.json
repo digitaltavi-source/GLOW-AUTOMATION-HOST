@@ -1,0 +1,293 @@
+{
+  "command_id": "BUILDER-CMD-GLOW-AUTO-CHANG3-HOST-20261202",
+  "generated_utc": "2026-12-02T17:05:23Z",
+  "branch": "feat/chang3-host-cloudflare",
+  "base_main_commit_sha": "22bda4feb5d3d16939c65ae12128a5032b7c11ca",
+  "public_repo": "https://github.com/digitaltavi-source/GLOW-AUTOMATION-HOST",
+  "account": {
+    "email": "vernon.luan84@gmail.com",
+    "account_id": "f0bb98544055e7b6534d7c221cad25ee",
+    "cost_usd": 0,
+    "credit_card_prompts": 0,
+    "plan": "Cloudflare Workers Free ($0)"
+  },
+  "worker": {
+    "name": "glow-auto-host",
+    "url": "https://glow-auto-host.vernon-luan84.workers.dev",
+    "version_id": "6baf7e94-3fb2-4c57-a82e-b573f567d8d4",
+    "runtime_dependencies": 0,
+    "upload_kib": 44.55,
+    "gzip_kib": 9.42,
+    "mcp_handler_design": {
+      "choice": "Zero-dependency native TypeScript stateless Streamable HTTP JSON-RPC 2.0 handler",
+      "rationale": "Eliminates agents@0.34.1 + @modelcontextprotocol/sdk v1 bloat (3.48 MB bundle, 12-39 ms cold CPU in Chặng 2 Spike) down to 44.55 KiB / 9.42 KiB gzip and 2 ms cold p95 CPU while guaranteeing zero unbounded SSE streams.",
+      "supported_protocol_versions": [
+        "2025-11-25",
+        "2025-06-18",
+        "2025-03-26",
+        "2024-11-05"
+      ],
+      "default_protocol_version": "2025-11-25"
+    }
+  },
+  "d1_database": {
+    "name": "glow-auto-host-db",
+    "database_id": "a004ecd2-5f83-4156-858e-592007bab19b",
+    "region": "APAC",
+    "colo_observed": "SIN",
+    "tables": [
+      "licenses",
+      "audit_log",
+      "global_kill_switch",
+      "jobs"
+    ],
+    "explain_query_plan_checked": 14,
+    "explain_scan_count": 0,
+    "explain_all_search_indexed": true,
+    "settled_analytics_24h": {
+      "readQueries": 145,
+      "rowsRead": 280,
+      "rowsWritten": 360,
+      "writeQueries": 119
+    }
+  },
+  "waf_and_rate_limiting_s27": {
+    "native_workers_ratelimits_on_free_tier": true,
+    "bindings": [
+      {
+        "name": "VERIFY_LIMITER",
+        "namespace_id": "1001",
+        "limit": 30,
+        "period_s": 60,
+        "scope": "POST /v1/license/verify per CF-Connecting-IP"
+      },
+      {
+        "name": "MCP_LIMITER",
+        "namespace_id": "1002",
+        "limit": 60,
+        "period_s": 60,
+        "scope": "POST /mcp per CF-Connecting-IP"
+      },
+      {
+        "name": "ADMIN_LIMITER",
+        "namespace_id": "1003",
+        "limit": 30,
+        "period_s": 60,
+        "scope": "/v1/admin/* per CF-Connecting-IP"
+      },
+      {
+        "name": "JOBS_LIMITER",
+        "namespace_id": "1004",
+        "limit": 60,
+        "period_s": 60,
+        "scope": "/v1/jobs* per CF-Connecting-IP"
+      }
+    ],
+    "edge_in_worker_guards": [
+      "X-Content-Type-Options: nosniff",
+      "X-Frame-Options: DENY",
+      "Cache-Control: no-store",
+      "Referrer-Policy: no-referrer",
+      "Strict Content-Type JSON validation (415 on video/*, audio/*, image/*, application/octet-stream, multipart/form-data)",
+      "Hard payload caps: 8 KB on /v1/license/verify, 64 KB on /v1/jobs, /v1/admin/*, /mcp",
+      "Constant-time SHA-256 comparison for Admin Bearer secret"
+    ],
+    "zone_waf_note": {
+      "account_zones": [
+        "herivastudio.com"
+      ],
+      "applies_to_workers_dev": false,
+      "explanation": "Account holds 1 custom zone (herivastudio.com). Cloudflare Zone WAF Rules attach only to custom-domain routes on a Zone, not *.workers.dev; therefore *.workers.dev is protected directly by native Workers ratelimits + in-Worker edge security headers/body/media guards. If attached to a custom subdomain under herivastudio.com later, Zone WAF Custom Rules can layer on top."
+    }
+  },
+  "secrets_handling_s5": {
+    "worker_secrets_uploaded": [
+      "ADMIN_API_SECRET",
+      "LEASE_ED25519_PRIVATE_JWK"
+    ],
+    "admin_api_secret_length_chars": 64,
+    "lease_ed25519_private_jwk_length_chars": 204,
+    "lease_public_kid": "glow-host-ed25519-v1",
+    "storage_method": "Generated locally with crypto.randomBytes(32) & WebCrypto Ed25519, uploaded via wrangler secret put stdin; private JWK temp file immediately trashed via gio trash; admin secret temp file trashed via gio trash after Phase 3C tests; zero secrets in git/logs."
+  },
+  "static_ui_bundle_s14": {
+    "source_dir": "host-ui/",
+    "bundle_path": "host-ui/dist/glow-auto-host-ui-v0.2.0.zip",
+    "bundle_bytes": 6269,
+    "bundle_sha256": "40e75e5bbd4da158cf503c6e73b4d14ef548f368b136276d6c741c51b4be1d59",
+    "upload_guide": "host-ui/HOSTINGER_UPLOAD_STEPS.md",
+    "hostinger_upload_status": "READY_WAITING_FOR_BOO_HPANEL_UPLOAD"
+  },
+  "acceptance_tests": {
+    "s31_license_lifecycle": {
+      "pass": true,
+      "evidence": "evidence/chang3/test_31_license_lifecycle.log",
+      "k1_prefix": "03350d27",
+      "k1_machine_a": "ok",
+      "k1_machine_b": "machine_mismatch",
+      "k1_after_revoke": "revoked",
+      "k2_prefix": "abfdf21d",
+      "k2_multi_machine_allow": true,
+      "k1_audit_row_count": 5
+    },
+    "s32_kill_switch": {
+      "pass": true,
+      "evidence": "evidence/chang3/test_32_kill_switch.log",
+      "state1_off_allow": true,
+      "state2_on_allow": false,
+      "state2_on_reason": "revoked",
+      "state2_on_kill_switch": true,
+      "state3_off_allow": true
+    },
+    "s33_lease_offline_grace": {
+      "pass": true,
+      "evidence": "evidence/chang3/test_33_lease_offline_grace.log",
+      "ed25519_offline_valid": true,
+      "ed25519_ttl_seconds": 86400,
+      "ed25519_tamper_rejected": true,
+      "real_license_client_online_allow": true,
+      "real_license_client_cache_mode": "0o600",
+      "real_license_client_offline_grace": "UNREACHABLE_GRACE",
+      "real_license_client_cache_cleared_on_revoke": true,
+      "real_license_client_cache_cleared_on_kill_switch": true,
+      "client_compat_fix_applied": "Added explicit User-Agent header ('glow-flow-link/<version>') to flow_link/license_client.py after live test caught Cloudflare Error 1010 rejecting Python-urllib default User-Agent."
+    },
+    "s34_mcp_e2e": {
+      "pass": true,
+      "evidence": "evidence/chang3/test_34_mcp_e2e.log",
+      "negotiated_for_2026_07_28": "2025-11-25",
+      "negotiated_for_2025_11_25": "2025-11-25",
+      "tools": [
+        "ping",
+        "host_status",
+        "fetch_result"
+      ],
+      "get_sse_blocked_status": 405
+    },
+    "s35_pull_queue": {
+      "pass": true,
+      "evidence": "evidence/chang3/test_35_pull_queue.log",
+      "empty_poll_before_rows_read": 0,
+      "idempotent_replay_verified": true,
+      "concurrent_claim_rounds_passed": 3,
+      "concurrent_claim_winners": [
+        "agent-beta-r1",
+        "agent-beta-r2",
+        "agent-beta-r3"
+      ],
+      "receipt_local_path": "output/demo_clip_01.mp4",
+      "mcp_fetch_result_ok": true,
+      "empty_poll_after_rows_read": 0,
+      "mp4_upload_rejected_status": 415
+    },
+    "s36_cpu_and_graphql": {
+      "pass": true,
+      "evidence": [
+        "evidence/chang3/test_36_cpu_bench.log",
+        "evidence/chang3/test_36_tail.jsonl",
+        "evidence/chang3/cloudflare_graphql_metrics.json"
+      ],
+      "tail_cold_n": 32,
+      "tail_cold_p50_ms": 1,
+      "tail_cold_p95_ms": 2,
+      "tail_cold_max_ms": 4,
+      "tail_warm_n": 18,
+      "tail_warm_p50_ms": 0,
+      "tail_warm_p95_ms": 1,
+      "tail_warm_max_ms": 1,
+      "graphql_bench_window": {
+        "requests": 60,
+        "subrequests": 0,
+        "errors": 0,
+        "cpuTimeP50_us": 1801,
+        "cpuTimeP90_us": 2385,
+        "cpuTimeP99_us": 4330,
+        "cpuTimeP50_ms": 1.801,
+        "cpuTimeP90_ms": 2.385,
+        "cpuTimeP99_ms": 4.33,
+        "wallTimeP50_ms": 2.274,
+        "wallTimeP99_ms": 5.494
+      },
+      "graphql_overall_window": {
+        "requests": 154,
+        "subrequests": 0,
+        "errors": 0,
+        "cpuTimeP50_us": 1957,
+        "cpuTimeP90_us": 4188,
+        "cpuTimeP99_us": 7316,
+        "cpuTimeP50_ms": 1.957,
+        "cpuTimeP90_ms": 4.188,
+        "cpuTimeP99_ms": 7.316,
+        "wallTimeP50_ms": 205.792,
+        "wallTimeP99_ms": 8763.875
+      }
+    },
+    "s37_d1_time_travel": {
+      "pass": true,
+      "evidence": "evidence/chang3/test_37_d1_time_travel.log",
+      "bookmark_restored": "00000004-00000002-00005135-9e61c342df9bd90a005a0f779bdeea96",
+      "active_keys_remaining_after_cleanup": 0
+    }
+  },
+  "open_spike_questions_s43": {
+    "F-V2-02": {
+      "question": "Root cause of 1 HTTP 000 (191.186s) in Chặng 2 Spike m2_curl_health.raw.tsv row #16",
+      "answer": "Client-side TLS handshake stall on Vietnam ISP (VNPT) -> Cloudflare Free Anycast route, NOT a Cloudflare Worker error.",
+      "raw_evidence": {
+        "source": "Chặng 2 spike m2_curl_health.raw.tsv line 16 (2026-12-02T14:13:25Z)",
+        "http_code": "000",
+        "time_namelookup_s": 0.000855,
+        "time_connect_s": 0.433268,
+        "time_appconnect_s": 0.0,
+        "time_starttransfer_s": 0.0,
+        "time_total_s": 191.186095,
+        "cf_ray": "",
+        "spike_worker_graphql_errors": 0
+      },
+      "explanation": "DNS resolved (0.855 ms) and TCP connected (433 ms), but TLS handshake never completed (time_appconnect=0.0, cf-ray empty), so the request never reached the Worker isolate (GraphQL reported 0 errors across all 157 invocations). Chặng 3 mitigates this via bounded client timeouts (verify_timeout_seconds=10), Idempotency-Key retries on /v1/jobs, and 24h Ed25519 offline-grace leases."
+    },
+    "F-V2-08": {
+      "question": "Unit of cpuTimeP50/P90/P99 in Cloudflare GraphQL workersInvocationsAdaptive",
+      "answer": "Microseconds (us), NOT milliseconds (ms); divide raw GraphQL quantile values by 1000 to obtain milliseconds.",
+      "raw_evidence": {
+        "spike_window_w2_crypto_us": {
+          "cpuTimeP50": 1083,
+          "cpuTimeP90": 2412,
+          "cpuTimeP99": 3621
+        },
+        "spike_window_w2_crypto_ms": {
+          "cpuTimeP50": 1.083,
+          "cpuTimeP90": 2.412,
+          "cpuTimeP99": 3.621
+        },
+        "spike_window_w1_mcp_ping_us": {
+          "cpuTimeP90": 33220,
+          "cpuTimeP99": 38834
+        },
+        "spike_window_w1_mcp_ping_ms": {
+          "cpuTimeP90": 33.22,
+          "cpuTimeP99": 38.834
+        },
+        "chang3_bench_window_us": {
+          "cpuTimeP50": 1801,
+          "cpuTimeP90": 2385,
+          "cpuTimeP99": 4330
+        },
+        "chang3_bench_window_ms": {
+          "cpuTimeP50": 1.801,
+          "cpuTimeP90": 2.385,
+          "cpuTimeP99": 4.33
+        }
+      },
+      "explanation": "Both Chặng 2 Spike (Ed25519 tail p50=1 ms vs GraphQL 1083 us; MCP SDK v1 tail max=39 ms vs GraphQL P99=38834 us) and Chặng 3 Host (tail cold p95=2 ms / max=4 ms vs GraphQL P90=2385 us / P99=4330 us) confirm 100% consistency with microsecond units."
+    }
+  },
+  "dashboard_verification_urls_for_kit": {
+    "workers_metrics": "https://dash.cloudflare.com/f0bb98544055e7b6534d7c221cad25ee/workers/services/view/glow-auto-host/production/metrics",
+    "d1_metrics": "https://dash.cloudflare.com/f0bb98544055e7b6534d7c221cad25ee/workers/d1/databases/a004ecd2-5f83-4156-858e-592007bab19b/metrics"
+  },
+  "non_regression_isolation": {
+    "glow_auto_spike_preserved": true,
+    "glow_auto_v1_untouched": true
+  }
+}

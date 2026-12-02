@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>GLOW Automation Host — Control Plane UI (v0.2.0)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" id="healthDot"></span>
+      <div>
+        <h1>GLOW Automation Host</h1>
+        <p class="subtitle">Zero-Dependency Control Plane &middot; Cloudflare Workers + D1 APAC &middot; Metadata Only</p>
+      </div>
+    </div>
+    <div class="endpoint-box">
+      <label for="hostUrl">Host URL</label>
+      <input id="hostUrl" type="url" value="https://glow-auto-host.vernon-luan84.workers.dev" spellcheck="false" />
+      <button id="btnRefreshHealth" class="btn btn-primary">Check Health</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- 1. Live Health & Public Key -->
+    <section class="card">
+      <div class="card-head">
+        <h2>1. Health &amp; Ed25519 Public Key</h2>
+        <span class="badge" id="badgeKillSwitch">UNKNOWN</span>
+      </div>
+      <div class="actions">
+        <button id="btnHealth" class="btn">GET /health</button>
+        <button id="btnPubKey" class="btn">GET /v1/license/public-key</button>
+      </div>
+      <pre class="output" id="outHealth">Click "Check Health" to probe live Worker + D1 APAC...</pre>
+    </section>
+
+    <!-- 2. Stateless MCP Streamable HTTP -->
+    <section class="card">
+      <div class="card-head">
+        <h2>2. Stateless MCP JSON-RPC 2.0</h2>
+        <span class="badge badge-mint">NO SSE</span>
+      </div>
+      <div class="actions">
+        <button id="btnMcpInit" class="btn">initialize (2025-11-25)</button>
+        <button id="btnMcpList" class="btn">tools/list</button>
+        <button id="btnMcpPing" class="btn btn-primary">tools/call: ping</button>
+        <button id="btnMcpStatus" class="btn">tools/call: host_status</button>
+      </div>
+      <pre class="output" id="outMcp">Ready for stateless JSON-RPC 2.0 calls to /mcp...</pre>
+    </section>
+
+    <!-- 3. License Verify + Client-Side Ed25519 Verification -->
+    <section class="card">
+      <div class="card-head">
+        <h2>3. License Verify &amp; Ed25519 Lease</h2>
+        <span class="badge" id="badgeLeaseVerify">IDLE</span>
+      </div>
+      <div class="form-row">
+        <label for="verifyKey">License Key (<code>gfl_...</code>)</label>
+        <input id="verifyKey" type="password" placeholder="gfl_..." autocomplete="off" />
+      </div>
+      <div class="form-row">
+        <label for="verifyMachine">Machine ID</label>
+        <input id="verifyMachine" type="text" value="ui-probe-machine-01" spellcheck="false" />
+      </div>
+      <div class="actions">
+        <button id="btnVerifyLicense" class="btn btn-primary">POST /v1/license/verify + Verify Ed25519</button>
+      </div>
+      <pre class="output" id="outVerify">Lease payload &amp; WebCrypto Ed25519 verification result will appear here...</pre>
+    </section>
+
+    <!-- 4. Admin Console (Session-Only Bearer) -->
+    <section class="card card-wide">
+      <div class="card-head">
+        <h2>4. Admin Console (Session-Only Bearer — Never Stored)</h2>
+        <span class="badge badge-warn">ADMIN ONLY</span>
+      </div>
+      <div class="form-row">
+        <label for="adminSecret">Admin Bearer Secret (memory only, cleared on tab close)</label>
+        <input id="adminSecret" type="password" placeholder="Paste ADMIN_API_SECRET for this session only..." autocomplete="off" />
+      </div>
+      <div class="admin-grid">
+        <div class="subpanel">
+          <h3>Issue License</h3>
+          <input id="issueLabel" type="text" placeholder="Label (e.g. demo-client-01)" />
+          <select id="issueTier">
+            <option value="demo">demo (max_machines=1)</option>
+            <option value="test">test (unlimited machines)</option>
+            <option value="unlimited">unlimited</option>
+          </select>
+          <input id="issueExpires" type="text" placeholder="Expires YYYY-MM-DD (optional)" />
+          <button id="btnAdminIssue" class="btn btn-primary">POST /v1/admin/licenses/issue</button>
+        </div>
+        <div class="subpanel">
+          <h3>Revoke &amp; Inspect</h3>
+          <input id="revokePrefix" type="text" placeholder="key_prefix (8 hex chars)" />
+          <div class="actions">
+            <button id="btnAdminRevoke" class="btn btn-danger">Revoke Prefix</button>
+            <button id="btnAdminList" class="btn">List Licenses</button>
+            <button id="btnAdminAudit" class="btn">Audit Log (20)</button>
+          </div>
+        </div>
+        <div class="subpanel">
+          <h3>Global Kill-Switch</h3>
+          <input id="killReason" type="text" placeholder="Reason (e.g. maintenance)" value="operator-toggle" />
+          <div class="actions">
+            <button id="btnKillOn" class="btn btn-danger">ENABLE Kill-Switch</button>
+            <button id="btnKillOff" class="btn btn-primary">DISABLE Kill-Switch</button>
+          </div>
+        </div>
+      </div>
+      <pre class="output" id="outAdmin">Admin API responses appear here...</pre>
+    </section>
+
+    <!-- 5. Async Pull Queue (Metadata Only) -->
+    <section class="card card-wide">
+      <div class="card-head">
+        <h2>5. Async Pull Queue (Metadata Only &le; 64 KB)</h2>
+        <span class="badge badge-mint">1-STMT ATOMIC CLAIM</span>
+      </div>
+      <div class="form-row two-col">
+        <div>
+          <label for="jobKey">X-License-Key (or uses Admin Bearer if blank)</label>
+          <input id="jobKey" type="password" placeholder="gfl_... (optional if Admin Bearer set)" autocomplete="off" />
+        </div>
+        <div>
+          <label for="jobIdem">Idempotency-Key</label>
+          <input id="jobIdem" type="text" placeholder="idem-job-001" spellcheck="false" />
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="jobPayload">Metadata JSON Payload (no media bytes)</label>
+        <textarea id="jobPayload" rows="3">{"task":"flow_clip","scene":"demo-01","max_credits":10}</textarea>
+      </div>
+      <div class="form-row two-col">
+        <div>
+          <label for="jobFetchId">Job ID (for GET /v1/jobs/:id)</label>
+          <input id="jobFetchId" type="text" placeholder="job_..." spellcheck="false" />
+        </div>
+        <div class="actions align-end">
+          <button id="btnJobSubmit" class="btn btn-primary">POST /v1/jobs</button>
+          <button id="btnJobNext" class="btn">GET /v1/jobs/next</button>
+          <button id="btnJobFetch" class="btn">GET /v1/jobs/:id</button>
+        </div>
+      </div>
+      <pre class="output" id="outJobs">Pull Queue responses appear here...</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    GLOW Automation Host Static UI v0.2.0 &middot; Zero external dependencies &middot; Zero hardcoded secrets &middot; Hosted on static web edge (Hostinger hPanel)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

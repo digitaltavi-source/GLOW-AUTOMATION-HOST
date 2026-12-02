@@ -1,0 +1,178 @@
+{
+  "initialize_2026_07_28": {
+    "status": 200,
+    "ms": 135.38,
+    "headers": {
+      "cf-ray": "a63bdfbc2b9b20f9-HKG",
+      "x-glow-isolate-id": "71ae887f",
+      "x-glow-isolate-seq": "7",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": "2025-11-25"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "glow-auto-host",
+          "version": "0.2.0"
+        }
+      }
+    }
+  },
+  "initialize_2025_11_25": {
+    "status": 200,
+    "ms": 116.65,
+    "headers": {
+      "cf-ray": "a63bdfbd0d189840-HKG",
+      "x-glow-isolate-id": "2fea6d23",
+      "x-glow-isolate-seq": "7",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": "2025-11-25"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "serverInfo": {
+          "name": "glow-auto-host",
+          "version": "0.2.0"
+        }
+      }
+    }
+  },
+  "tools_list": {
+    "status": 200,
+    "ms": 119.66,
+    "headers": {
+      "cf-ray": "a63bdfbdae66b1e9-HKG",
+      "x-glow-isolate-id": "a32ae824",
+      "x-glow-isolate-seq": "4",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "tools": [
+          {
+            "name": "ping",
+            "description": "Stateless connectivity and latency echo check for GLOW Automation Host.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "description": "Optional short echo string."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "host_status",
+            "description": "Return live GLOW Automation Host health, D1 APAC reachability, kill-switch status, and supported MCP protocol versions.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          {
+            "name": "fetch_result",
+            "description": "Fetch metadata-only job status and receipt (local_path, sha256, verify) from D1 by job_id. Requires X-License-Key or Admin Bearer header.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "string",
+                  "description": "Safe job identifier (e.g. job_...)"
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  "tools_call_ping": {
+    "status": 200,
+    "ms": 146.04,
+    "headers": {
+      "cf-ray": "a63bdfbe881b0966-HKG",
+      "x-glow-isolate-id": "71ae887f",
+      "x-glow-isolate-seq": "8",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": "2025-11-25"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"pong\":true,\"protocolVersion\":\"2025-11-25\",\"service\":\"glow-auto-host\",\"version\":\"0.2.0\",\"echo\":\"chang3-live-ping\",\"ts_utc\":\"2026-12-02T16:58:01Z\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  "tools_call_host_status": {
+    "status": 200,
+    "ms": 1582.78,
+    "headers": {
+      "cf-ray": "a63bdfbf7bdb04f7-HKG",
+      "x-glow-isolate-id": "4d543c28",
+      "x-glow-isolate-seq": "4",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"ok\":true,\"service\":\"glow-auto-host\",\"version\":\"0.2.0\",\"runtime\":\"cloudflare-workers\",\"mcp_protocol_versions\":[\"2025-11-25\",\"2025-06-18\",\"2025-03-26\",\"2024-11-05\"],\"grace_hours\":24,\"d1_ok\":true,\"kill_switch\":{\"enabled\":false,\"reason\":\"chang3-grace-clear-restored\",\"updated_at\":\"2026-12-02T16:57:59Z\"},\"ts_utc\":\"2026-12-02T16:58:02Z\"}"
+          }
+        ],
+        "isError": false
+      }
+    }
+  },
+  "get_mcp_sse_blocked": {
+    "status": 405,
+    "ms": 126.52,
+    "headers": {
+      "cf-ray": "a63bdfc948cae63e-HKG",
+      "x-glow-isolate-id": "a32ae824",
+      "x-glow-isolate-seq": "5",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "error": "sse_disabled_stateless_json_only",
+      "message": "GLOW Automation Host MCP endpoint is strictly stateless JSON-RPC 2.0 over HTTP POST (zero unbounded SSE streams)."
+    }
+  }
+}

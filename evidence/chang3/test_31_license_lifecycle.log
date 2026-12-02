@@ -1,0 +1,288 @@
+{
+  "issue_k1": {
+    "status": 201,
+    "ms": 961.59,
+    "headers": {
+      "cf-ray": "a63bdea91f088af4-HKG",
+      "x-glow-isolate-id": "62877470",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "key": "gfl_<REDACTED_prefix=03350d27>",
+      "key_sha256": "03350d27adf45198bd8992f941204021845be9c076147d2edab1dfe11e49fe28",
+      "key_prefix": "03350d27",
+      "label": "chang3-demo-k1",
+      "tier": "demo",
+      "max_machines": 1,
+      "status": "active",
+      "created_at": "2026-12-02T16:57:17Z",
+      "expires_at": null
+    }
+  },
+  "verify_k1_machine_a": {
+    "status": 200,
+    "ms": 1387.34,
+    "headers": {
+      "cf-ray": "a63bdeaefbe874f0-HKG",
+      "x-glow-isolate-id": "2fea6d23",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "allow": true,
+      "reason": "ok",
+      "expires": null,
+      "grace_hours": 24,
+      "tier": "demo",
+      "key_prefix": "03350d27",
+      "kill_switch": false,
+      "lease": {
+        "alg": "Ed25519",
+        "kid": "glow-host-ed25519-v1",
+        "payload": {
+          "v": 1,
+          "alg": "Ed25519",
+          "kid": "glow-host-ed25519-v1",
+          "iat": 1796230638,
+          "exp": 1796317038,
+          "grace_hours": 24,
+          "key_sha256": "03350d27adf45198bd8992f941204021845be9c076147d2edab1dfe11e49fe28",
+          "key_prefix": "03350d27",
+          "machine_id": "machine-A",
+          "tier": "demo",
+          "expires_at": null
+        },
+        "payload_b64": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2MzgsImV4cCI6MTc5NjMxNzAzOCwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiMDMzNTBkMjdhZGY0NTE5OGJkODk5MmY5NDEyMDQwMjE4NDViZTljMDc2MTQ3ZDJlZGFiMWRmZTExZTQ5ZmUyOCIsImtleV9wcmVmaXgiOiIwMzM1MGQyNyIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLUEiLCJ0aWVyIjoiZGVtbyIsImV4cGlyZXNfYXQiOm51bGx9",
+        "signature_b64": "l7UJSwEf_hyuz7wmT-CaQDs-00TcemFPH6xUAv1LfX756Jlq-PYvb55o7KyhikyOLf_9AYPiWphdcSD26DQSCQ",
+        "token": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2MzgsImV4cCI6MTc5NjMxNzAzOCwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiMDMzNTBkMjdhZGY0NTE5OGJkODk5MmY5NDEyMDQwMjE4NDViZTljMDc2MTQ3ZDJlZGFiMWRmZTExZTQ5ZmUyOCIsImtleV9wcmVmaXgiOiIwMzM1MGQyNyIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLUEiLCJ0aWVyIjoiZGVtbyIsImV4cGlyZXNfYXQiOm51bGx9.l7UJSwEf_hyuz7wmT-CaQDs-00TcemFPH6xUAv1LfX756Jlq-PYvb55o7KyhikyOLf_9AYPiWphdcSD26DQSCQ"
+      }
+    }
+  },
+  "verify_k1_machine_b": {
+    "status": 200,
+    "ms": 3957.52,
+    "headers": {
+      "cf-ray": "a63bdeb7af7d06e4-HKG",
+      "x-glow-isolate-id": "3cd937ed",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "allow": false,
+      "reason": "machine_mismatch",
+      "expires": null,
+      "grace_hours": 24,
+      "lease": null
+    }
+  },
+  "revoke_k1": {
+    "status": 200,
+    "ms": 1323.62,
+    "headers": {
+      "cf-ray": "a63bded06b2bd8fd-HKG",
+      "x-glow-isolate-id": "3cd937ed",
+      "x-glow-isolate-seq": "2",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "revoked_count": 1,
+      "key_prefix": "03350d27",
+      "revoked_at": "2026-12-02T16:57:23Z"
+    }
+  },
+  "verify_k1_after_revoke": {
+    "status": 200,
+    "ms": 2506.39,
+    "headers": {
+      "cf-ray": "a63bded8b9b68588-HKG",
+      "x-glow-isolate-id": "71ae887f",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "allow": false,
+      "reason": "revoked",
+      "expires": null,
+      "grace_hours": 24,
+      "lease": null
+    }
+  },
+  "issue_k2": {
+    "status": 201,
+    "ms": 1468.64,
+    "headers": {
+      "cf-ray": "a63bdee86cc804ee-HKG",
+      "x-glow-isolate-id": "4d543c28",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "key": "gfl_<REDACTED_prefix=abfdf21d>",
+      "key_sha256": "abfdf21d325987a28c857bf69f80798fcccceef6e39ee5bd76798e98496accb1",
+      "key_prefix": "abfdf21d",
+      "label": "chang3-test-k2",
+      "tier": "test",
+      "max_machines": 0,
+      "status": "active",
+      "created_at": "2026-12-02T16:57:27Z",
+      "expires_at": null
+    }
+  },
+  "verify_k2_machine_a": {
+    "status": 200,
+    "ms": 1355.13,
+    "headers": {
+      "cf-ray": "a63bdef18d108b24-HKG",
+      "x-glow-isolate-id": "a32ae824",
+      "x-glow-isolate-seq": "1",
+      "x-glow-isolate-cold": "true",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "allow": true,
+      "reason": "ok",
+      "expires": null,
+      "grace_hours": 24,
+      "tier": "test",
+      "key_prefix": "abfdf21d",
+      "kill_switch": false,
+      "lease": {
+        "alg": "Ed25519",
+        "kid": "glow-host-ed25519-v1",
+        "payload": {
+          "v": 1,
+          "alg": "Ed25519",
+          "kid": "glow-host-ed25519-v1",
+          "iat": 1796230649,
+          "exp": 1796317049,
+          "grace_hours": 24,
+          "key_sha256": "abfdf21d325987a28c857bf69f80798fcccceef6e39ee5bd76798e98496accb1",
+          "key_prefix": "abfdf21d",
+          "machine_id": "machine-A",
+          "tier": "test",
+          "expires_at": null
+        },
+        "payload_b64": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2NDksImV4cCI6MTc5NjMxNzA0OSwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiYWJmZGYyMWQzMjU5ODdhMjhjODU3YmY2OWY4MDc5OGZjY2NjZWVmNmUzOWVlNWJkNzY3OThlOTg0OTZhY2NiMSIsImtleV9wcmVmaXgiOiJhYmZkZjIxZCIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLUEiLCJ0aWVyIjoidGVzdCIsImV4cGlyZXNfYXQiOm51bGx9",
+        "signature_b64": "-7Y4wcPV0GnjbXKDP1JUiYaGBF0BoEwMGXCcFWJoPqUCU5YWJxAt1_junSFasA-JCSRLHM-UC1cRlpg01QuNDQ",
+        "token": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2NDksImV4cCI6MTc5NjMxNzA0OSwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiYWJmZGYyMWQzMjU5ODdhMjhjODU3YmY2OWY4MDc5OGZjY2NjZWVmNmUzOWVlNWJkNzY3OThlOTg0OTZhY2NiMSIsImtleV9wcmVmaXgiOiJhYmZkZjIxZCIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLUEiLCJ0aWVyIjoidGVzdCIsImV4cGlyZXNfYXQiOm51bGx9.-7Y4wcPV0GnjbXKDP1JUiYaGBF0BoEwMGXCcFWJoPqUCU5YWJxAt1_junSFasA-JCSRLHM-UC1cRlpg01QuNDQ"
+      }
+    }
+  },
+  "verify_k2_machine_b": {
+    "status": 200,
+    "ms": 1303.56,
+    "headers": {
+      "cf-ray": "a63bdefa09b2860d-HKG",
+      "x-glow-isolate-id": "71ae887f",
+      "x-glow-isolate-seq": "2",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "allow": true,
+      "reason": "ok",
+      "expires": null,
+      "grace_hours": 24,
+      "tier": "test",
+      "key_prefix": "abfdf21d",
+      "kill_switch": false,
+      "lease": {
+        "alg": "Ed25519",
+        "kid": "glow-host-ed25519-v1",
+        "payload": {
+          "v": 1,
+          "alg": "Ed25519",
+          "kid": "glow-host-ed25519-v1",
+          "iat": 1796230650,
+          "exp": 1796317050,
+          "grace_hours": 24,
+          "key_sha256": "abfdf21d325987a28c857bf69f80798fcccceef6e39ee5bd76798e98496accb1",
+          "key_prefix": "abfdf21d",
+          "machine_id": "machine-B",
+          "tier": "test",
+          "expires_at": null
+        },
+        "payload_b64": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2NTAsImV4cCI6MTc5NjMxNzA1MCwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiYWJmZGYyMWQzMjU5ODdhMjhjODU3YmY2OWY4MDc5OGZjY2NjZWVmNmUzOWVlNWJkNzY3OThlOTg0OTZhY2NiMSIsImtleV9wcmVmaXgiOiJhYmZkZjIxZCIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLUIiLCJ0aWVyIjoidGVzdCIsImV4cGlyZXNfYXQiOm51bGx9",
+        "signature_b64": "4JyruLpSiIECwjpUKSUeg6lieL7m6ElFGlLyCITGIouEtpxMd6ltFopd_jaKi5G61aEeW8HeoRsLy9DO9svWBg",
+        "token": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2NTAsImV4cCI6MTc5NjMxNzA1MCwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiYWJmZGYyMWQzMjU5ODdhMjhjODU3YmY2OWY4MDc5OGZjY2NjZWVmNmUzOWVlNWJkNzY3OThlOTg0OTZhY2NiMSIsImtleV9wcmVmaXgiOiJhYmZkZjIxZCIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLUIiLCJ0aWVyIjoidGVzdCIsImV4cGlyZXNfYXQiOm51bGx9.4JyruLpSiIECwjpUKSUeg6lieL7m6ElFGlLyCITGIouEtpxMd6ltFopd_jaKi5G61aEeW8HeoRsLy9DO9svWBg"
+      }
+    }
+  },
+  "audit_k1": {
+    "status": 200,
+    "ms": 760.24,
+    "headers": {
+      "cf-ray": "a63bdf022eb44bac-HKG",
+      "x-glow-isolate-id": "2fea6d23",
+      "x-glow-isolate-seq": "2",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "count": 5,
+      "entries": [
+        {
+          "id": 42,
+          "ts_utc": "2026-12-02T16:57:24Z",
+          "event_type": "verify",
+          "key_prefix": "03350d27",
+          "machine_id": "machine-A",
+          "allow": false,
+          "reason": "revoked",
+          "client_version": "0.2.0"
+        },
+        {
+          "id": 41,
+          "ts_utc": "2026-12-02T16:57:23Z",
+          "event_type": "admin_revoke",
+          "key_prefix": "03350d27",
+          "machine_id": null,
+          "allow": false,
+          "reason": "revoked_by_admin",
+          "client_version": null
+        },
+        {
+          "id": 40,
+          "ts_utc": "2026-12-02T16:57:19Z",
+          "event_type": "verify",
+          "key_prefix": "03350d27",
+          "machine_id": "machine-B",
+          "allow": false,
+          "reason": "machine_mismatch",
+          "client_version": "0.2.0"
+        },
+        {
+          "id": 38,
+          "ts_utc": "2026-12-02T16:57:17Z",
+          "event_type": "admin_issue",
+          "key_prefix": "03350d27",
+          "machine_id": null,
+          "allow": true,
+          "reason": "issued:demo",
+          "client_version": null
+        },
+        {
+          "id": 39,
+          "ts_utc": "2026-12-02T16:57:17Z",
+          "event_type": "verify",
+          "key_prefix": "03350d27",
+          "machine_id": "machine-A",
+          "allow": true,
+          "reason": "ok",
+          "client_version": "0.2.0"
+        }
+      ]
+    }
+  }
+}

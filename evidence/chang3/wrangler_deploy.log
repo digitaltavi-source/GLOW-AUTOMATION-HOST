@@ -1,0 +1,21 @@
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Total Upload: 44.55 KiB / gzip: 9.42 KiB
+Your Worker has access to the following bindings:
+Binding                                                                        Resource                  
+env.DB (glow-auto-host-db)                                                     D1 Database               
+env.VERIFY_LIMITER (30 requests/60s)                                           Rate Limit                
+env.MCP_LIMITER (60 requests/60s)                                              Rate Limit                
+env.ADMIN_LIMITER (30 requests/60s)                                            Rate Limit                
+env.JOBS_LIMITER (60 requests/60s)                                             Rate Limit                
+env.SERVICE_NAME ("glow-auto-host")                                            Environment Variable      
+env.SERVICE_VERSION ("0.2.0")                                                  Environment Variable      
+env.DEPLOY_NONCE ("c12")                                                       Environment Variable      
+env.LEASE_KID ("glow-host-ed25519-v1")                                         Environment Variable      
+env.LEASE_ED25519_PUBLIC_JWK ("{"key_ops":["verify"],"ext":true,"alg...")      Environment Variable      
+
+Uploaded glow-auto-host (2.90 sec)
+Deployed glow-auto-host triggers (1.97 sec)
+  https://glow-auto-host.vernon-luan84.workers.dev
+Current Version ID: 6baf7e94-3fb2-4c57-a82e-b573f567d8d4

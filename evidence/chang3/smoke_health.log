@@ -1,0 +1,22 @@
+HTTP/2 200 
+date: Wed, 02 Dec 2026 16:49:23 GMT
+content-type: application/json; charset=utf-8
+content-length: 347
+access-control-allow-origin: *
+cache-control: no-store
+access-control-allow-headers: Content-Type, Authorization, X-License-Key, Idempotency-Key, Mcp-Session-Id, MCP-Protocol-Version
+access-control-allow-methods: GET, POST, OPTIONS
+access-control-max-age: 86400
+referrer-policy: no-referrer
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-glow-isolate-cold: true
+x-glow-isolate-id: f56f815a
+x-glow-isolate-seq: 1
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9%2FQwtnow%2Bxr3HgQi7XUlpo1Hgxl9mJV%2BEYcX3e%2F0CqT835NY3nY12%2FDTdaBRc8C1qOWx5yjPOuec3Ex%2B8KTtAJui3kAO3CK7j0QQuVREg1mIrsi5PegoBqGcpZ2tjS1M0mOdOyf3bJWAqI%2BvUcPHoH2iT9T6S954yWnq"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a63bd3192e3104cf-HKG
+alt-svc: h3=":443"; ma=86400
+
+{"ok":true,"service":"glow-auto-host","version":"0.2.0","runtime":"cloudflare-workers","mcp_protocol_versions":["2025-11-25","2025-06-18","2025-03-26","2024-11-05"],"grace_hours":24,"kid":"glow-host-ed25519-v1","d1_ok":true,"kill_switch":{"enabled":false,"reason":"initialized","updated_at":"2026-12-02T00:00:00Z"},"ts_utc":"2026-12-02T16:49:23Z"}

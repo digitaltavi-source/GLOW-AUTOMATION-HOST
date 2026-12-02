@@ -355,6 +355,7 @@ class LicenseClient:
             headers={
                 "Content-Type": "application/json; charset=utf-8",
                 "Accept": "application/json",
+                "User-Agent": "glow-flow-link/%s" % VERSION,
             },
             method="POST",
         )

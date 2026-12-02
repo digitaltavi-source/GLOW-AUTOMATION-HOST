@@ -1,0 +1,125 @@
+{
+  "queried_at_utc": "2026-12-02T17:04:00Z",
+  "account_id": "f0bb98544055e7b6534d7c221cad25ee",
+  "script_name": "glow-auto-host",
+  "database_id": "a004ecd2-5f83-4156-858e-592007bab19b",
+  "unit_note": "Cloudflare GraphQL workersInvocationsAdaptive quantiles are in microseconds (us); *_ms fields divide by 1000.",
+  "workers_overall": {
+    "http_status": 200,
+    "start_utc": "2026-12-02T16:40:00Z",
+    "end_utc": "2026-12-02T17:04:00Z",
+    "derived": {
+      "requests": 154,
+      "subrequests": 0,
+      "errors": 0,
+      "cpuTimeP50_us": 1957,
+      "cpuTimeP90_us": 4188,
+      "cpuTimeP99_us": 7316,
+      "cpuTimeP50_ms": 1.957,
+      "cpuTimeP90_ms": 4.188,
+      "cpuTimeP99_ms": 7.316,
+      "wallTimeP50_ms": 205.792,
+      "wallTimeP99_ms": 8763.875
+    },
+    "raw": {
+      "data": {
+        "viewer": {
+          "accounts": [
+            {
+              "workersInvocationsAdaptive": [
+                {
+                  "quantiles": {
+                    "cpuTimeP50": 1957,
+                    "cpuTimeP90": 4188,
+                    "cpuTimeP99": 7316,
+                    "cpuTimeP999": 8857,
+                    "wallTimeP50": 205792,
+                    "wallTimeP99": 8763875
+                  },
+                  "sum": {
+                    "errors": 0,
+                    "requests": 154,
+                    "subrequests": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "errors": null
+    }
+  },
+  "workers_bench_window": {
+    "http_status": 200,
+    "start_utc": "2026-12-02T16:59:30Z",
+    "end_utc": "2026-12-02T17:02:45Z",
+    "derived": {
+      "requests": 60,
+      "subrequests": 0,
+      "errors": 0,
+      "cpuTimeP50_us": 1801,
+      "cpuTimeP90_us": 2385,
+      "cpuTimeP99_us": 4330,
+      "cpuTimeP50_ms": 1.801,
+      "cpuTimeP90_ms": 2.385,
+      "cpuTimeP99_ms": 4.33,
+      "wallTimeP50_ms": 2.274,
+      "wallTimeP99_ms": 5.494
+    },
+    "raw": {
+      "data": {
+        "viewer": {
+          "accounts": [
+            {
+              "workersInvocationsAdaptive": [
+                {
+                  "quantiles": {
+                    "cpuTimeP50": 1801,
+                    "cpuTimeP90": 2385,
+                    "cpuTimeP99": 4330,
+                    "cpuTimeP999": 4330,
+                    "wallTimeP50": 2274,
+                    "wallTimeP99": 5494
+                  },
+                  "sum": {
+                    "errors": 0,
+                    "requests": 60,
+                    "subrequests": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "errors": null
+    }
+  },
+  "d1_analytics": {
+    "http_status": 200,
+    "start_utc": "2026-12-02T16:35:00Z",
+    "end_utc": "2026-12-02T17:04:00Z",
+    "raw": {
+      "data": {
+        "viewer": {
+          "accounts": [
+            {
+              "d1AnalyticsAdaptiveGroups": [
+                {
+                  "sum": {
+                    "readQueries": 145,
+                    "rowsRead": 280,
+                    "rowsWritten": 360,
+                    "writeQueries": 119
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "errors": null
+    }
+  }
+}

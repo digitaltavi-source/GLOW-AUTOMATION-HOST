@@ -1,0 +1,145 @@
+{
+  "issue_k3": {
+    "status": 201,
+    "ms": 1283.83,
+    "headers": {
+      "cf-ray": "a63bdf4358682f3c-HKG",
+      "x-glow-isolate-id": "2fea6d23",
+      "x-glow-isolate-seq": "3",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "key": "gfl_<REDACTED_prefix=4bde0d84>",
+      "key_sha256": "4bde0d849f13e9d1269f67916e33de21c598717e0fef2380dd8a127c32315cbf",
+      "key_prefix": "4bde0d84",
+      "label": "chang3-demo-k3-lease",
+      "tier": "demo",
+      "max_machines": 1,
+      "status": "active",
+      "created_at": "2026-12-02T16:57:41Z",
+      "expires_at": null
+    }
+  },
+  "verify_k3": {
+    "status": 200,
+    "ms": 2064.41,
+    "headers": {
+      "cf-ray": "a63bdf4b5bb1b6a3-HKG",
+      "x-glow-isolate-id": "2fea6d23",
+      "x-glow-isolate-seq": "4",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "allow": true,
+      "reason": "ok",
+      "expires": null,
+      "grace_hours": 24,
+      "tier": "demo",
+      "key_prefix": "4bde0d84",
+      "kill_switch": false,
+      "lease": {
+        "alg": "Ed25519",
+        "kid": "glow-host-ed25519-v1",
+        "payload": {
+          "v": 1,
+          "alg": "Ed25519",
+          "kid": "glow-host-ed25519-v1",
+          "iat": 1796230664,
+          "exp": 1796317064,
+          "grace_hours": 24,
+          "key_sha256": "4bde0d849f13e9d1269f67916e33de21c598717e0fef2380dd8a127c32315cbf",
+          "key_prefix": "4bde0d84",
+          "machine_id": "machine-lease-01",
+          "tier": "demo",
+          "expires_at": null
+        },
+        "payload_b64": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2NjQsImV4cCI6MTc5NjMxNzA2NCwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiNGJkZTBkODQ5ZjEzZTlkMTI2OWY2NzkxNmUzM2RlMjFjNTk4NzE3ZTBmZWYyMzgwZGQ4YTEyN2MzMjMxNWNiZiIsImtleV9wcmVmaXgiOiI0YmRlMGQ4NCIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLWxlYXNlLTAxIiwidGllciI6ImRlbW8iLCJleHBpcmVzX2F0IjpudWxsfQ",
+        "signature_b64": "iGKuRTc4X2xNKQR3euo1mlbD8MDIUIde1TE1zYrHRO-V9yyj8Xd022yecXXV_NrMoefN5MotnrmmxKj_kmElDQ",
+        "token": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyMzA2NjQsImV4cCI6MTc5NjMxNzA2NCwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiNGJkZTBkODQ5ZjEzZTlkMTI2OWY2NzkxNmUzM2RlMjFjNTk4NzE3ZTBmZWYyMzgwZGQ4YTEyN2MzMjMxNWNiZiIsImtleV9wcmVmaXgiOiI0YmRlMGQ4NCIsIm1hY2hpbmVfaWQiOiJtYWNoaW5lLWxlYXNlLTAxIiwidGllciI6ImRlbW8iLCJleHBpcmVzX2F0IjpudWxsfQ.iGKuRTc4X2xNKQR3euo1mlbD8MDIUIde1TE1zYrHRO-V9yyj8Xd022yecXXV_NrMoefN5MotnrmmxKj_kmElDQ"
+      }
+    }
+  },
+  "public_key": {
+    "status": 200,
+    "ms": 127.64,
+    "headers": {
+      "cf-ray": "a63bdf584de54f91-HKG",
+      "x-glow-isolate-id": "2fea6d23",
+      "x-glow-isolate-seq": "5",
+      "x-glow-isolate-cold": "false",
+      "mcp-protocol-version": null
+    },
+    "body": {
+      "ok": true,
+      "alg": "Ed25519",
+      "kid": "glow-host-ed25519-v1",
+      "jwk": {
+        "key_ops": [
+          "verify"
+        ],
+        "ext": true,
+        "alg": "Ed25519",
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "ff03dx33Yfdu_keYb-F8MNgo5UWzk1oDT2XEpWqTNpo",
+        "kid": "glow-host-ed25519-v1"
+      }
+    }
+  },
+  "offline_ed25519_verification": {
+    "network_calls": 0,
+    "valid_signature": true,
+    "ttl_seconds": 86400,
+    "grace_hours": 24,
+    "machine_id_bound": "machine-lease-01",
+    "tampered_payload_signature_valid": false
+  },
+  "real_license_client_test": {
+    "step1_online_allow": {
+      "allow": true,
+      "status": "ALLOW",
+      "reason": "ok",
+      "message": "License hợp lệ.",
+      "expires": null,
+      "context": "chang3_online_k3",
+      "checked_at_utc": "2026-12-02T16:57:45Z",
+      "grace_remaining_seconds": null
+    },
+    "step1_cache_mode": "0o600",
+    "step2_offline_grace": {
+      "allow": true,
+      "status": "UNREACHABLE_GRACE",
+      "reason": "unreachable_grace_active",
+      "message": "License Server tạm thời không phản hồi — đang dùng chế độ offline grace (còn 86398 giây).",
+      "expires": null,
+      "context": "chang3_offline_grace_k3",
+      "checked_at_utc": "2026-12-02T16:57:47Z",
+      "grace_remaining_seconds": 86398
+    },
+    "step3_revoke_deny": {
+      "allow": false,
+      "status": "DENY",
+      "reason": "revoked",
+      "message": "License không hợp lệ / đã bị thu hồi — liên hệ Bòo (revoked).",
+      "expires": null,
+      "context": "chang3_revoked_k3",
+      "checked_at_utc": "2026-12-02T16:57:48Z",
+      "grace_remaining_seconds": null
+    },
+    "step3_cache_exists_after_revoke": false,
+    "step4_ks_deny": {
+      "allow": false,
+      "status": "DENY",
+      "reason": "revoked",
+      "message": "License không hợp lệ / đã bị thu hồi — liên hệ Bòo (revoked).",
+      "expires": null,
+      "context": "chang3_k2_during_ks",
+      "checked_at_utc": "2026-12-02T16:57:58Z",
+      "grace_remaining_seconds": null
+    },
+    "step4_cache_exists_after_ks": false
+  }
+}

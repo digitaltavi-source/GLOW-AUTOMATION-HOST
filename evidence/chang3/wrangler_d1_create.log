@@ -1,0 +1,16 @@
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+✅ Successfully created DB 'glow-auto-host-db' in region APAC
+Created your new D1 database.
+
+To access your new D1 Database in your Worker, add the following snippet to your configuration file:
+{
+  "d1_databases": [
+    {
+      "binding": "glow_auto_host_db",
+      "database_name": "glow-auto-host-db",
+      "database_id": "a004ecd2-5f83-4156-858e-592007bab19b"
+    }
+  ]
+}
