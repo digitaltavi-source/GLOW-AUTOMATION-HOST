@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLOW Flow Link</title>
+  <style>
+    :root {
+      --bg: #07182E;
+      --card: #0D2442;
+      --border: #1C3F6E;
+      --mint: #C9EFE2;
+      --mint-strong: #7CE2C0;
+      --text: #EEF6FF;
+      --muted: #9CB5D4;
+      --warn-bg: #2A220B;
+      --warn-border: #D9A436;
+      --err-bg: #36121C;
+      --err-border: #EA5B76;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--mint);
+      letter-spacing: 0.3px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--mint);
+    }
+    .pill.ok { border-color: var(--mint-strong); color: var(--mint); }
+    .pill.warn { border-color: var(--warn-border); background: var(--warn-bg); color: #FFE4A3; }
+    .pill.err { border-color: var(--err-border); background: var(--err-bg); color: #FFC2CE; }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: #FFECC0;
+    }
+    .notice strong { color: #FFF8E6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: var(--mint);
+    }
+    .kv {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 4px 0;
+      word-break: break-all;
+    }
+    .kv span { color: var(--text); }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+    textarea, input[type="text"], input[type="number"] {
+      width: 100%;
+      background: #051224;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 84px; resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 130px;
+      gap: 10px;
+    }
+    button {
+      background: var(--mint);
+      color: #05182B;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--mint);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--mint); font-weight: 600; }
+    a { color: var(--mint-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>GLOW Flow Link</h1>
+        <div class="kv">Local Chrome CDP Bridge cho Google Flow (Veo 3.1 - Lite · 8s · 127.0.0.1:18091)</div>
+      </div>
+      <span id="verBadge" class="pill">v...</span>
+    </header>
+
+    <div class="notice" id="smartscreenNotice">
+      <strong>Lưu ý Windows SmartScreen (Bản nội bộ chưa ký EV Code-Signing):</strong>
+      Khi chạy <code>glow-flow-link-0.1.0.exe</code> lần đầu trên Windows 10/11, SmartScreen có thể hiện
+      <em>"Windows protected your PC"</em>. Hãy kiểm tra đúng mã băm <code>.sha256</code> do Bòo cung cấp,
+      sau đó bấm <strong>More info</strong> &rarr; <strong>Run anyway</strong>. Tuyệt đối chỉ gắn Chrome vào
+      <strong>tài khoản Google phụ dành cho Flow</strong> (<code>chrome://inspect/#remote-debugging</code>), không bao giờ đóng trình duyệt của bạn.
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Trạng thái License</h2>
+        <div class="kv">Trạng thái: <span id="licStatus" class="pill">Đang kiểm tra...</span></div>
+        <div class="kv">Chi tiết: <span id="licMsg">-</span></div>
+        <div class="kv">Hết hạn: <span id="licExpires">-</span></div>
+        <div style="margin-top: 10px;">
+          <button class="secondary" type="button" id="btnRefreshHealth">Kiểm tra lại License &amp; CDP</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Kết nối Chrome CDP (Google Flow)</h2>
+        <div class="kv">CDP: <span id="cdpStatus" class="pill">Đang kiểm tra...</span></div>
+        <div class="kv">Endpoint: <span id="cdpEndpoint">-</span></div>
+        <div class="kv">Ghi chú: <span id="cdpReason">-</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tạo Clip Google Flow (Veo 3.1 - Lite · trần 10 credits/job)</h2>
+      <form id="createForm">
+        <label for="promptInput">Motion Prompt (giữ nguyên ngôn ngữ gốc):</label>
+        <textarea id="promptInput" required placeholder="Nhập motion prompt cho Veo 3.1 - Lite..."></textarea>
+        <div class="row">
+          <div>
+            <label for="startFrame">Start Frame Path (tuỳ chọn, trên đĩa local):</label>
+            <input type="text" id="startFrame" placeholder="C:\FlowFrames\shot01_start.png" />
+          </div>
+          <div>
+            <label for="endFrame">End Frame Path (tuỳ chọn):</label>
+            <input type="text" id="endFrame" placeholder="C:\FlowFrames\shot01_end.png" />
+          </div>
+          <div>
+            <label for="durationSec">Thời lượng (giây):</label>
+            <input type="number" id="durationSec" value="8" min="1" max="60" />
+          </div>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 12px; align-items: center;">
+          <button type="submit" id="btnSubmit">Gửi Job Tạo Clip</button>
+          <span id="submitFeedback" class="kv"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Hàng đợi &amp; Kết quả Job gần nhất</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Job ID</th>
+            <th>Trạng thái</th>
+            <th>Tiến độ / Thông báo</th>
+            <th>Tải về / Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="jobsBody">
+          <tr><td colspan="4" class="kv">Chưa có job nào.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      GLOW Flow Link <span id="footerVer"></span> · Peripheral Capability Bridge (`owns_factory_flow = false` · Zero Synthetic Fallback)
+    </footer>
+  </div>
+
+  <script>
+    function setPill(el, text, kind) {
+      el.textContent = text;
+      el.className = "pill " + (kind || "");
+    }
+
+    async function loadHealth(refreshLicense) {
+      const url = refreshLicense ? "/api/health?refresh_license=1" : "/api/health";
+      const resp = await fetch(url);
+      const data = await resp.json();
+      document.getElementById("verBadge").textContent = "v" + (data.version || "?");
+      document.getElementById("footerVer").textContent = "v" + (data.version || "?");
+
+      const lic = data.license || {};
+      const licKind = lic.status === "ALLOW" ? "ok" : (lic.status === "UNREACHABLE_GRACE" ? "warn" : "err");
+      setPill(document.getElementById("licStatus"), lic.status || "UNKNOWN", licKind);
+      document.getElementById("licMsg").textContent = lic.message || lic.reason || "-";
+      document.getElementById("licExpires").textContent = lic.expires || "Không giới hạn";
+
+      const cdp = data.chrome_cdp || {};
+      const cdpKind = cdp.available ? "ok" : "warn";
+      setPill(document.getElementById("cdpStatus"), cdp.available ? "SẴN SÀNG" : "CHƯA SẴN SÀNG", cdpKind);
+      document.getElementById("cdpEndpoint").textContent = cdp.endpoint || "(chưa kết nối)";
+      document.getElementById("cdpReason").textContent = cdp.reason || "-";
+    }
+
+    async function cancelJob(jobId) {
+      await fetch("/api/cancel/" + encodeURIComponent(jobId), { method: "POST" });
+      await loadJobs();
+    }
+
+    async function loadJobs() {
+      const resp = await fetch("/api/status");
+      const data = await resp.json();
+      const tbody = document.getElementById("jobsBody");
+      const jobs = data.jobs || [];
+      tbody.innerHTML = "";
+      if (!jobs.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.className = "kv";
+        td.textContent = "Chưa có job nào.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      for (const j of jobs) {
+        const tr = document.createElement("tr");
+        const tdId = document.createElement("td");
+        tdId.textContent = j.job_id;
+
+        const tdSt = document.createElement("td");
+        const pill = document.createElement("span");
+        const kind = j.status === "DONE" ? "ok" : (j.status === "FAILED" || j.status === "CANCELLED" ? "err" : "warn");
+        setPill(pill, j.status, kind);
+        tdSt.appendChild(pill);
+
+        const tdMsg = document.createElement("td");
+        const pct = Math.round((j.progress || 0) * 100);
+        tdMsg.textContent = "[" + pct + "% · " + (j.stage || "-") + "] " + (j.message || "");
+
+        const tdAct = document.createElement("td");
+        if (j.status === "DONE") {
+          const aClip = document.createElement("a");
+          aClip.href = j.clip_url;
+          aClip.textContent = "Tải MP4";
+          aClip.target = "_blank";
+          tdAct.appendChild(aClip);
+          tdAct.appendChild(document.createTextNode(" · "));
+        }
+        if (j.receipt) {
+          const aRec = document.createElement("a");
+          aRec.href = j.receipt_url;
+          aRec.textContent = "Receipt JSON";
+          aRec.target = "_blank";
+          tdAct.appendChild(aRec);
+        }
+        if (j.status === "QUEUED" || j.status === "RUNNING") {
+          const btnCancel = document.createElement("button");
+          btnCancel.type = "button";
+          btnCancel.className = "secondary";
+          btnCancel.textContent = "Huỷ";
+          btnCancel.onclick = () => cancelJob(j.job_id);
+          tdAct.appendChild(btnCancel);
+        }
+
+        tr.appendChild(tdId);
+        tr.appendChild(tdSt);
+        tr.appendChild(tdMsg);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById("btnRefreshHealth").addEventListener("click", () => loadHealth(true));
+    document.getElementById("createForm").addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const fb = document.getElementById("submitFeedback");
+      fb.textContent = "Đang gửi...";
+      const payload = {
+        prompt: document.getElementById("promptInput").value,
+        duration_sec: parseInt(document.getElementById("durationSec").value || "8", 10)
+      };
+      const sf = document.getElementById("startFrame").value.trim();
+      const ef = document.getElementById("endFrame").value.trim();
+      if (sf) payload.start_frame_path = sf;
+      if (ef) payload.end_frame_path = ef;
+
+      const resp = await fetch("/api/create_clip", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const res = await resp.json();
+      if (!resp.ok || !res.ok) {
+        const err = res.error || {};
+        fb.textContent = "Lỗi (" + (err.code || resp.status) + "): " + (err.message || "Không gửi được job");
+      } else {
+        fb.textContent = "Đã xếp hàng đợi: " + res.job_id;
+        document.getElementById("promptInput").value = "";
+      }
+      await loadJobs();
+    });
+
+    loadHealth(false);
+    loadJobs();
+    setInterval(loadJobs, 3000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# secrets & local config — NEVER commit
+config.local.json
+config.local.json.bak
+*.bak
+**/*.key
+**/*.pem
+.env
+data/wo_oauth1_evidence/p6_backup/
+# media & outputs — never in git
+data/clips/
+*.mp4
+*.wav
+# python
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,46 @@
+{
+  "_comment": "MAU CAU HINH SACH CHO GLOW FLOW LINK v0.1.0 — KHONG ghi license key that hoac duong dan may ca nhan vao file nay. Moi override theo may dat trong config.local.json (quyen 0600, khong dong goi).",
+  "data_dir": "data",
+  "default_duration_sec": 8,
+  "flow": {
+    "cdp_auto_connect": false,
+    "cdp_endpoint": "",
+    "default_duration_sec": 8,
+    "devtools_active_port_file": "",
+    "login_url": "https://labs.google/fx/tools/flow",
+    "max_credits_per_job": 10,
+    "profile": "flow",
+    "selectors": {
+      "add_to_prompt_button": "",
+      "aspect_ratio_16_9_radio": "",
+      "captcha_indicator": "",
+      "credit_cost_link": "",
+      "dismiss_banner_button": "",
+      "download_button": "",
+      "end_frame_button": "",
+      "flow_agent_toggle": "",
+      "frames_mode_radio": "",
+      "generated_video_thumbnail": "",
+      "login_indicator": "",
+      "model_family_button": "",
+      "model_option_veo31_lite": "",
+      "new_project_button": "",
+      "output_count_x1_radio": "",
+      "prompt_input": "",
+      "quota_indicator": "",
+      "settings_trigger": "",
+      "start_frame_button": "",
+      "submit_button": "",
+      "upload_media_button": "",
+      "video_mode_radio": ""
+    }
+  },
+  "host": "127.0.0.1",
+  "job_timeout_seconds": 900,
+  "license": {
+    "key": "",
+    "server_url": "",
+    "verify_timeout_seconds": 10
+  },
+  "port": 18091
+}
