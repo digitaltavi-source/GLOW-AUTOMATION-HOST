@@ -34,8 +34,8 @@ Cost / Card  : $0 USD | 0 credit-card prompts
   UI Zip Bundle      : host-ui/dist/glow-auto-host-ui-v0.2.0.zip (6269 bytes)
   UI Zip SHA-256     : 40e75e5bbd4da158cf503c6e73b4d14ef548f368b136276d6c741c51b4be1d59
   Hostinger Status   : READY_WAITING_FOR_BOO_HPANEL_UPLOAD (guide: host-ui/HOSTINGER_UPLOAD_STEPS.md)
-  F-V2-02 (191s 000) : Client-side VNPT->Anycast TLS stall (time_connect=0.433s, time_appconnect=0.0, cf-ray empty, 0 Worker errors); mitigated by timeout + idempotency + 24h Ed25519 lease.
-  F-V2-08 (GQL Unit) : GraphQL cpuTimeP* is in MICROSECONDS (us); divide by 1000 for ms (proven across Spike W1/W2 & Chặng 3 bench: 2385 us = 2.385 ms).
+  F-V2-02 (P50 Gap)  : GraphQL W1 (14:11:50Z..14:12:40Z, n=26, P50=7.124ms) overlapped 4 /health calls (0-1ms at 14:12:32..40Z) while tail filtered strictly to /mcp (n=24, bimodal cliff: 10 warm 1-7ms vs 14 cold 12-39ms, exact median=13.5ms); mixing /health + T-Digest sketch approximation shifted P50 across the cliff.
+  F-V2-08 (Wall P99) : Unit-misread artifact, NOT hanging SSE! GraphQL wallTimeP* is in MICROSECONDS (us): 2,050,143 us = 2.05s (only looks like 34.17 min if misread as ms; proven 1:1 by W1 40,929 us = 40.929ms vs tail max 42ms & Chặng 3 5,494 us = 5.494ms). Actual ~2s calls were M7 LAX->HKG 5x D1 reads (1.79-2.07s) & M9 2048KB blob (2.34s); 0 hanging SSE (GET /mcp -> 405).
 
 ------------------------------------------------------------------------
 4. DASHBOARD VERIFICATION URLS FOR KIT

@@ -231,55 +231,58 @@
   },
   "open_spike_questions_s43": {
     "F-V2-02": {
-      "question": "Root cause of 1 HTTP 000 (191.186s) in Chặng 2 Spike m2_curl_health.raw.tsv row #16",
-      "answer": "Client-side TLS handshake stall on Vietnam ISP (VNPT) -> Cloudflare Free Anycast route, NOT a Cloudflare Worker error.",
+      "question": "GraphQL W1 P50 7.124 ms vs tail median 13.5 ms: giải thích hoặc ghi P50 GraphQL là xấp xỉ",
+      "answer": "Two compounding causes explain the gap: (1) GraphQL W1 (14:11:50Z..14:12:40Z, requests=26) overlapped 4 low-CPU /health calls (0-1 ms) whereas wrangler tail filtered strictly to /mcp (n=24), AND (2) /mcp had a sharp bimodal cliff between 10 warm calls (1-7 ms) and 14 cold calls (12-39 ms), so mixing 0-1 ms /health samples plus Cloudflare Adaptive Analytics quantile sketch (T-Digest approximation) shifted P50 across the cliff from 13.5 ms to 7.124 ms.",
       "raw_evidence": {
-        "source": "Chặng 2 spike m2_curl_health.raw.tsv line 16 (2026-12-02T14:13:25Z)",
-        "http_code": "000",
-        "time_namelookup_s": 0.000855,
-        "time_connect_s": 0.433268,
-        "time_appconnect_s": 0.0,
-        "time_starttransfer_s": 0.0,
-        "time_total_s": 191.186095,
-        "cf_ray": "",
-        "spike_worker_graphql_errors": 0
+        "graphql_w1_window": "2026-12-02T14:11:50Z..14:12:40Z",
+        "graphql_w1_requests": 26,
+        "graphql_w1_cpuTimeP50_us": 7124,
+        "graphql_w1_cpuTimeP50_ms": 7.124,
+        "overlapping_health_timestamps_utc": [
+          "2026-12-02T14:12:32Z",
+          "2026-12-02T14:12:37Z",
+          "2026-12-02T14:12:38Z",
+          "2026-12-02T14:12:40Z"
+        ],
+        "overlapping_health_source": "m2_curl_health.raw.tsv lines 1-4 (health cpuTime = 0-1 ms in m1_tail_ping_summary.json)",
+        "tail_mcp_only_n": 24,
+        "tail_mcp_warm_n": 10,
+        "tail_mcp_warm_range_ms": "1-7",
+        "tail_mcp_cold_n": 14,
+        "tail_mcp_cold_range_ms": "12-39",
+        "tail_mcp_median_p50_ms": 13.5
       },
-      "explanation": "DNS resolved (0.855 ms) and TCP connected (433 ms), but TLS handshake never completed (time_appconnect=0.0, cf-ray empty), so the request never reached the Worker isolate (GraphQL reported 0 errors across all 157 invocations). Chặng 3 mitigates this via bounded client timeouts (verify_timeout_seconds=10), Idempotency-Key retries on /v1/jobs, and 24h Ed25519 offline-grace leases."
+      "explanation": "GraphQL workersInvocationsAdaptive aggregates all routes of the script in the time window using approximate quantile sketches (T-Digest). Because 4 /health requests (0-1 ms CPU) landed inside 14:12:32Z..14:12:40Z while /mcp sat on a bimodal cliff (7 ms vs 12 ms), P50 dropped from 13.5 ms (/mcp-only exact tail median) to 7.124 ms (approximate mixed-route GraphQL P50). Treat GraphQL P50 across mixed routes/bimodal windows as an approximation; Chặng 3 eliminates the bimodal cliff altogether (cold p95=2 ms, warm p50=0 ms)."
     },
     "F-V2-08": {
-      "question": "Unit of cpuTimeP50/P90/P99 in Cloudflare GraphQL workersInvocationsAdaptive",
-      "answer": "Microseconds (us), NOT milliseconds (ms); divide raw GraphQL quantile values by 1000 to obtain milliseconds.",
+      "question": "wallTimeP99 ≈ 34 phút trong GraphQL overall là invocation nào (SSE giữ lâu hay artifact)",
+      "answer": "Unit-misread artifact (microseconds misread as milliseconds), NOT a hanging SSE connection. Actual wallTimeP99 = 2,050,143 us = 2,050.143 ms = 2.05 seconds — caused by M7 cross-Pacific LAX->HKG 5x sequential D1 reads (1.79-2.07 s) and M9 large D1 blob probes (2048 KB: 2.34 s).",
       "raw_evidence": {
-        "spike_window_w2_crypto_us": {
-          "cpuTimeP50": 1083,
-          "cpuTimeP90": 2412,
-          "cpuTimeP99": 3621
-        },
-        "spike_window_w2_crypto_ms": {
-          "cpuTimeP50": 1.083,
-          "cpuTimeP90": 2.412,
-          "cpuTimeP99": 3.621
-        },
-        "spike_window_w1_mcp_ping_us": {
-          "cpuTimeP90": 33220,
-          "cpuTimeP99": 38834
-        },
-        "spike_window_w1_mcp_ping_ms": {
-          "cpuTimeP90": 33.22,
-          "cpuTimeP99": 38.834
-        },
-        "chang3_bench_window_us": {
-          "cpuTimeP50": 1801,
-          "cpuTimeP90": 2385,
-          "cpuTimeP99": 4330
-        },
-        "chang3_bench_window_ms": {
-          "cpuTimeP50": 1.801,
-          "cpuTimeP90": 2.385,
-          "cpuTimeP99": 4.33
-        }
+        "graphql_unit_proof": "Cloudflare GraphQL workersInvocationsAdaptive reports BOTH cpuTimeP* and wallTimeP* in microseconds (us), NOT milliseconds (ms).",
+        "spike_w1_wallTimeP50_us": 9093,
+        "spike_w1_wallTimeP50_ms": 9.093,
+        "spike_w1_wallTimeP99_us": 40929,
+        "spike_w1_wallTimeP99_ms": 40.929,
+        "spike_w1_tail_mcp_wallTime_max_ms": 42.0,
+        "chang3_bench_wallTimeP50_us": 2274,
+        "chang3_bench_wallTimeP50_ms": 2.274,
+        "chang3_bench_wallTimeP99_us": 5494,
+        "chang3_bench_wallTimeP99_ms": 5.494,
+        "spike_overall_wallTimeP99_us": 2050143,
+        "spike_overall_wallTimeP99_ms": 2050.143,
+        "spike_overall_wallTimeP99_s": 2.05,
+        "misread_as_ms_minutes": 34.17,
+        "actual_2s_invocations": [
+          "M7 GET /subreq-test (LAX->HKG 5 sequential D1 reads): 1.788 s & 2.070 s (m7_subrequests.log)",
+          "M9 POST /blob-test (1536 KB & 2048 KB D1 blobs): 2.893 s & 2.345 s (m9_d1_blobs.log)"
+        ],
+        "hanging_sse_connections": 0
       },
-      "explanation": "Both Chặng 2 Spike (Ed25519 tail p50=1 ms vs GraphQL 1083 us; MCP SDK v1 tail max=39 ms vs GraphQL P99=38834 us) and Chặng 3 Host (tail cold p95=2 ms / max=4 ms vs GraphQL P90=2385 us / P99=4330 us) confirm 100% consistency with microsecond units."
+      "explanation": "2,050,143 us equals 2.05 seconds; it only appears to be 34.17 minutes if erroneously divided by 60,000 as if it were milliseconds. Both Spike W1 (40,929 us = 40.929 ms vs tail max 42 ms) and Chặng 3 bench (5,494 us = 5.494 ms) prove microsecond units 1:1. Zero hanging SSE streams existed, and Chặng 3 glow-auto-host additionally enforces stateless immediate JSON responses and returns HTTP 405 on GET /mcp."
+    },
+    "vnpt_tls_resilience_note": {
+      "source": "Spike m2_curl_health.raw.tsv line 16 (2026-12-02T14:13:25Z)",
+      "observation": "1 HTTP 000 at 191.186s had time_namelookup=0.000855s, time_connect=0.433268s, time_appconnect=0.0, cf-ray='', and 0 Worker errors in GraphQL — confirming a client-side VNPT->Anycast TLS stall mitigated in Chặng 3 by bounded timeouts, Idempotency-Key retries, and 24h Ed25519 offline-grace leases."
     }
   },
   "dashboard_verification_urls_for_kit": {
