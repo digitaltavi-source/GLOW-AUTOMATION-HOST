@@ -1,0 +1,31 @@
+{
+  "duration_ms": 762,
+  "has_operator_scope": true,
+  "http_status": 200,
+  "tool_count": 23,
+  "tool_names": [
+    "glow_video_v2_public_profile",
+    "glow_get_video_v2_status",
+    "glow_start_video_v2_mission",
+    "glow_get_video_v2_factory_readiness",
+    "glow_start_video_v2_trial",
+    "glow_get_video_v2_context",
+    "glow_get_video_v2_mcp_work_package",
+    "glow_open_video_v2_frame_picker",
+    "glow_ingest_video_v2_selected_source",
+    "glow_ingest_video_v2_frame_file",
+    "glow_revoke_video_v2_frame_access",
+    "glow_begin_video_v2_frame_upload",
+    "glow_get_video_v2_frame_assets",
+    "glow_get_video_v2_external_result",
+    "glow_record_video_v2_external_result",
+    "glow_review_video_v2_external_result",
+    "glow_prepare_video_v2_phase_acceptance",
+    "glow_accept_video_v2_phase",
+    "glow_revise_video_v2_phase",
+    "glow_issue_video_v2_fork_token",
+    "glow_execute_video_v2_kit_a",
+    "glow_execute_video_v2_kit_b",
+    "glow_execute_video_v2_kit_c"
+  ]
+}

@@ -1,0 +1,47 @@
+========================================================================
+GLOW AUTO — CHẶNG 4 SUMMARY (Ubuntu Linux)
+Command ID : BUILDER-CMD-GLOW-AUTO-CHANG4-20261203
+Timestamp  : 2026-12-03T06:08:28Z
+Branch     : feat/chang3-host-cloudflare (base: 9f14bba -> new commit; NEVER main)
+Account    : vernon.luan84@gmail.com (f0bb98544055e7b6534d7c221cad25ee) | $0 Free | 0 card prompts
+Credits    : 0 spent across ALL steps (§0b, §1, §2, §3, §4)
+========================================================================
+
+[1] GODFATHER SKILLS APPLIED (MAX_SELECTED = 4/phase; 2 sequential phases)
+  - 01-glow-mindset  (3.4.0-rc1): APPLIED — M1..M7, Four-Path falsification, post-action SHA-256 readback
+  - 02-glow-truth    (2.5.0-rc1): APPLIED — GLOW-EIG-001 live source checks, honest D2 stop & claim ceiling
+  - 03-glow-eng      (1.6.0-rc1): APPLIED — C01-C12 stdlib-only, 0 bare assert, VF-001/VF-003, gio trash
+  - 04-glow-auditor  (1.4.0-rc1): APPLIED — G1-G8 live re-verification of F-H3-01..F-H3-07
+  - 07-glow-conductor(1.2.0-rc1): APPLIED — 7-stage orchestration, 2 phases, owns_factory_flow=false, C12 gates
+  - 05-glow-review / 06-glow-godfinder: NOT_MATERIAL (not PR review / no external skill sourcing)
+
+[2] §0b — LIVE RE-VERIFICATION OF ALL 7 KIT CONDITIONS (F-H3-01..F-H3-07)
+  - F-H3-01 PASS : Demo C4_K1 (69575e05) machine-A ok -> machine-B machine_mismatch -> revoked (ok=true, revoked_count=1) -> denied; C4_K2 (a3ba9a55) test -> allow=true
+  - F-H3-02 PASS : Kill-switch 3-state on C4_K2: OFF allow=true -> ON allow=false/revoked/kill_switch=true -> OFF allow=true
+  - F-H3-03 PASS : C4_K3 (058ae2db) offline Ed25519 (0 net calls, ttl=86400s, tamper=false) + real LicenseClient (0o600 -> UNREACHABLE_GRACE -> instant cache wipe on revoke & kill-switch) + WO2 5/5 PASS (-B & -O -B)
+  - F-H3-04 PASS : Pull Queue empty rows_read=0 -> idem replay (chang4-fh304-idem-001) -> 3/3 concurrent 2-client barrier races (1 winner/1 null) -> receipt+fetch_result metadata-only -> empty rows_read=0
+  - F-H3-05 PASS : origin/main 22bda4feb5d3d16939c65ae12128a5032b7c11ca (1 commit, 0 git log/grep leaks)
+  - F-H3-06 PASS : Fresh SHA-256 & byte-size 100% match on HOST_REPORT.json, HOST_SUMMARY.txt, glow-auto-host-ui-v0.2.0.zip + Desktop report hashed (b361363e...)
+  - F-H3-07 PASS : Reconciled Phase 3B 2bab8d75 (42.78/8.95 KiB) -> live active 6baf7e94-3fb2-4c57-a82e-b573f567d8d4 (44.55/9.42 KiB, 100% traffic)
+
+[3] §1 — STUDIO (PORT A) LIVE TOKEN CHECK (0 credits)
+  - PASS : HTTP 200, 23 tools, exact 4 scopes [video.run, video.accept, studio.mission.write, studio.connector.custom], studio.admin=false, auto-refreshed to 2026-12-03T07:00:43Z (0 re-auth needed).
+
+[4] §2 — FACTORY V2/V3 VIA MCP (WO-SEAM-1 + WO-FLOWJ-1, 0 credits)
+  - PASS : Unmodified WO-SEAM-1 loopback server started ephemerally on 127.0.0.1:<port> (V3 has no always-on daemon), initialize -> tools/list (6) -> seam_probe OK -> seam_submit_job + replay (job_2921807f1ca74d31762aac15b5d7fff1) -> seam_job_status -> seam_get_receipt DONE (0 credits, sha256=731bc47c...).
+  - Factory isolation: GLOW-VIDEO-V3 (a5b6553c) CLEAN, glow-flow-mcp-seam-sandbox (3d1e95e4) CLEAN.
+
+[5] §3 — FLOW/GEMINI VIA D2 (GATE CHECK)
+  - DỪNG : chờ Bòo đăng nhập D2 — :9223 TOOL_OFFLINE, 0 credits spent, 0 TCP connections to :9222.
+
+[6] §4 — WORKSPACE ADAPTER (Ubuntu Workspace <-> Host Pull Queue, 0 credits)
+  - PASS : Built zero-dep stdlib workspace_adapter/pull_worker.py + Four-Path tests/test_workspace_adapter.py (4/4 PASS under -B and -O -B).
+  - Live E2E : job_1d9fa50a1cd76d0de3e54490 claimed by ubuntu-workspace-01 -> wrote 471B LF manifest at /glow-sandbox/ai_workspace/chang4_host_jobs/job_1d9fa50a1cd76d0de3e54490.manifest.json -> disk/REST/MCP fetch_result SHA-256 match (c11f938b...), 0 binary bytes over D1.
+  - D1 Cleanup : C4_K2 revoked; C4_K1/C4_K2/C4_K3 all revoked -> 0 active keys remaining in glow-auto-host-db.
+
+[7] PENDING HUMAN / EXTERNAL GATES
+  - Hostinger Static UI (§0.6a): READY_WAITING_FOR_BOO_HPANEL_UPLOAD (chờ Bòo upload glow-auto-host-ui-v0.2.0.zip).
+  - Flow/Gemini D2 (§3): DỪNG — chờ Bòo mở & đăng nhập D2 trên :9223.
+  - Windows Companion: BUILDER-CMD-GLOW-AUTO-CHANG4-WINDOWS-20261203 runs exclusively on Bòo's Windows machine (no cross-build on Ubuntu).
+  - CHANG4_REPORT.json SHA-256: e482bf40885d70499ce4c7f26a61052f24f2ae172cde1c6fd66b9adc60b53b68 (14716 bytes)
+  - Claim Ceiling: TOOL_OBSERVED_LOCAL + LIVE_CLOUDFLARE_FREE_TELEMETRY (SELF_REVIEW != INDEPENDENT_AUDIT).

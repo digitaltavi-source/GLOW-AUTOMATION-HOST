@@ -1,0 +1,197 @@
+=== F-H3-07: Bundle Size & Deployment History Reconciliation ===
+--- evidence/chang3/wrangler_deploy.log ---
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Total Upload: 44.55 KiB / gzip: 9.42 KiB
+Your Worker has access to the following bindings:
+Binding                                                                        Resource                  
+env.DB (glow-auto-host-db)                                                     D1 Database               
+env.VERIFY_LIMITER (30 requests/60s)                                           Rate Limit                
+env.MCP_LIMITER (60 requests/60s)                                              Rate Limit                
+env.ADMIN_LIMITER (30 requests/60s)                                            Rate Limit                
+env.JOBS_LIMITER (60 requests/60s)                                             Rate Limit                
+env.SERVICE_NAME ("glow-auto-host")                                            Environment Variable      
+env.SERVICE_VERSION ("0.2.0")                                                  Environment Variable      
+env.DEPLOY_NONCE ("c12")                                                       Environment Variable      
+env.LEASE_KID ("glow-host-ed25519-v1")                                         Environment Variable      
+env.LEASE_ED25519_PUBLIC_JWK ("{"key_ops":["verify"],"ext":true,"alg...")      Environment Variable      
+
+Uploaded glow-auto-host (2.90 sec)
+Deployed glow-auto-host triggers (1.97 sec)
+  https://glow-auto-host.vernon-luan84.workers.dev
+Current Version ID: 6baf7e94-3fb2-4c57-a82e-b573f567d8d4
+
+--- live wrangler deployments list (glow-auto-host) ---
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Created:     2026-12-02T16:59:49.859Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) a3503a0b-0b9c-4583-a020-4c3030a24cc9
+                 Created:  2026-12-02T16:59:49.268Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T16:59:56.344Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) fa373806-1074-4f5d-973d-96efc5f3febe
+                 Created:  2026-12-02T16:59:55.861Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:00:10.176Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) 964f504d-41f6-4cab-b01a-104267ca56c5
+                 Created:  2026-12-02T17:00:05.070Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:00:20.542Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) fefb8228-cd6e-4e4c-8128-0bdd61851f8d
+                 Created:  2026-12-02T17:00:19.964Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:00:30.495Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) 714ebac7-8c00-4938-a33e-c5e9322e9303
+                 Created:  2026-12-02T17:00:29.730Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:00:38.737Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) 54e8f4c7-3319-417a-8ec3-f11153a9c588
+                 Created:  2026-12-02T17:00:38.040Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:00:48.927Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) 6384b750-2c4f-4b87-9ca7-1862bf6c9d54
+                 Created:  2026-12-02T17:00:47.082Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:00:56.769Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) 4e84c830-fddb-41f6-b55a-d4d2d4491edb
+                 Created:  2026-12-02T17:00:56.083Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:01:04.564Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) ea4109b9-c8e9-4b6c-9c6d-89fb401f9cdb
+                 Created:  2026-12-02T17:01:03.909Z
+                     Tag:  -
+                 Message:  -
+
+Created:     2026-12-02T17:01:12.142Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (deployment)
+Message:     -
+Version(s):  (100%) 6baf7e94-3fb2-4c57-a82e-b573f567d8d4
+                 Created:  2026-12-02T17:01:11.318Z
+                     Tag:  -
+                 Message:  -
+
+--- wrangler versions list (glow-auto-host) ---
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Version ID:  a3503a0b-0b9c-4583-a020-4c3030a24cc9
+Created:     2026-12-02T16:59:49.268Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  fa373806-1074-4f5d-973d-96efc5f3febe
+Created:     2026-12-02T16:59:55.861Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  964f504d-41f6-4cab-b01a-104267ca56c5
+Created:     2026-12-02T17:00:05.070Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  fefb8228-cd6e-4e4c-8128-0bdd61851f8d
+Created:     2026-12-02T17:00:19.964Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  714ebac7-8c00-4938-a33e-c5e9322e9303
+Created:     2026-12-02T17:00:29.730Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  54e8f4c7-3319-417a-8ec3-f11153a9c588
+Created:     2026-12-02T17:00:38.040Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  6384b750-2c4f-4b87-9ca7-1862bf6c9d54
+Created:     2026-12-02T17:00:47.082Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  4e84c830-fddb-41f6-b55a-d4d2d4491edb
+Created:     2026-12-02T17:00:56.083Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  ea4109b9-c8e9-4b6c-9c6d-89fb401f9cdb
+Created:     2026-12-02T17:01:03.909Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+Version ID:  6baf7e94-3fb2-4c57-a82e-b573f567d8d4
+Created:     2026-12-02T17:01:11.318Z
+Author:      vernon.luan84@gmail.com
+Source:      Unknown (version_upload)
+Tag:         -
+Message:     -
+
+
+=== RECONCILIATION SUMMARY ===
+phase_3b_initial_deploy: 2bab8d75 (42.78 KiB / 8.95 KiB gzip; superseded by 12 rolling DEPLOY_NONCE deploys c1..c12 adding cold/warm isolate diagnostic counter)
+live_active_deploy: 6baf7e94-3fb2-4c57-a82e-b573f567d8d4 (44.55 KiB / 9.42 KiB gzip, 100% traffic in live wrangler deployments list & wrangler_deploy.log)
+verdict: PASS

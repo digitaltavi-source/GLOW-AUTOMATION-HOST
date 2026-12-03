@@ -1,0 +1,8 @@
+=== S3 D2 GATE CHECK (ZERO TCP CONNECTIONS TO :9222) ===
+--- ss -ltnp | grep -E '9222|9223' ---
+LISTEN 0      10                                 127.0.0.1:9222       0.0.0.0:*    users:(("chrome",pid=4457,fd=282))                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    
+--- curl :9223/json/version ---
+TOOL_OFFLINE
+--- stat <HOME>/.config/glow-flow-chrome ---
+700 2026-12-02 16:57:57.985695700 +0700 directory
+status: DỪNG: chờ Bòo đăng nhập D2 (0 credits spent, 0 TCP connections to :9222)

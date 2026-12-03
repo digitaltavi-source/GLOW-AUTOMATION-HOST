@@ -1,0 +1,30 @@
+=== F-H3-03: Ed25519 Offline Lease + Real LicenseClient + WO2 ===
+[1a] issue C4_K3 HTTP=201 body={"created_at": "2026-12-03T05:59:45Z", "expires_at": null, "key": "<REDACTED_SECRET>", "key_prefix": "058ae2db", "key_sha256": "058ae2db992c3383cd5ab482ef3ea922cd69bb1f4940ab60647dd85ef79dc179", "label": "chang4-fh3-lease", "max_machines": 1, "ok": true, "status": "active", "tier": "demo"}
+[1b] GET /v1/license/public-key HTTP=200 body={"alg": "Ed25519", "jwk": {"alg": "Ed25519", "crv": "Ed25519", "ext": true, "key_ops": ["verify"], "kid": "glow-host-ed25519-v1", "kty": "OKP", "x": "ff03dx33Yfdu_keYb-F8MNgo5UWzk1oDT2XEpWqTNpo"}, "kid": "glow-host-ed25519-v1", "ok": true}
+[1c] verify C4_K3 online HTTP=200 body={"allow": true, "expires": null, "grace_hours": 24, "key_prefix": "058ae2db", "kill_switch": false, "lease": {"alg": "Ed25519", "kid": "glow-host-ed25519-v1", "payload": {"alg": "Ed25519", "exp": 1796363985, "expires_at": null, "grace_hours": 24, "iat": 1796277585, "key_prefix": "058ae2db", "key_sha256": "058ae2db992c3383cd5ab482ef3ea922cd69bb1f4940ab60647dd85ef79dc179", "kid": "glow-host-ed25519-v1", "machine_id": "chang4-lease-machine", "tier": "demo", "v": 1}, "payload_b64": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyNzc1ODUsImV4cCI6MTc5NjM2Mzk4NSwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiMDU4YWUyZGI5OTJjMzM4M2NkNWFiNDgyZWYzZWE5MjJjZDY5YmIxZjQ5NDBhYjYwNjQ3ZGQ4NWVmNzlkYzE3OSIsImtleV9wcmVmaXgiOiIwNThhZTJkYiIsIm1hY2hpbmVfaWQiOiJjaGFuZzQtbGVhc2UtbWFjaGluZSIsInRpZXIiOiJkZW1vIiwiZXhwaXJlc19hdCI6bnVsbH0", "signature_b64": "IqL3mHJ_B-3oXSaA7qUL6XbkwPIZVZdacEt_8BotBWiiv2tXGo7xrryiyzV2JelvuM7Dz87vfdMU5fka5tObBw", "token": "eyJ2IjoxLCJhbGciOiJFZDI1NTE5Iiwia2lkIjoiZ2xvdy1ob3N0LWVkMjU1MTktdjEiLCJpYXQiOjE3OTYyNzc1ODUsImV4cCI6MTc5NjM2Mzk4NSwiZ3JhY2VfaG91cnMiOjI0LCJrZXlfc2hhMjU2IjoiMDU4YWUyZGI5OTJjMzM4M2NkNWFiNDgyZWYzZWE5MjJjZDY5YmIxZjQ5NDBhYjYwNjQ3ZGQ4NWVmNzlkYzE3OSIsImtleV9wcmVmaXgiOiIwNThhZTJkYiIsIm1hY2hpbmVfaWQiOiJjaGFuZzQtbGVhc2UtbWFjaGluZSIsInRpZXIiOiJkZW1vIiwiZXhwaXJlc19hdCI6bnVsbH0.IqL3mHJ_B-3oXSaA7qUL6XbkwPIZVZdacEt_8BotBWiiv2tXGo7xrryiyzV2JelvuM7Dz87vfdMU5fka5tObBw"}, "reason": "ok", "tier": "demo"}
+[2] Node WebCrypto offline Ed25519 check (0 network calls): {"key_prefix": "058ae2db", "kid": "glow-host-ed25519-v1", "machine_id": "chang4-lease-machine", "tier": "demo", "ttl_seconds": 86400, "valid_original": true, "valid_tampered": false}
+[3a] LicenseClient online C4_K3: {"allow": true, "checked_at_utc": "2026-12-03T05:59:46Z", "context": "chang4_online", "expires": null, "grace_remaining_seconds": null, "message": "License h\u1ee3p l\u1ec7.", "reason": "ok", "status": "ALLOW"} cache_mode=0o600
+[3b] LicenseClient offline simulated C4_K3: {"allow": true, "checked_at_utc": "2026-12-03T05:59:46Z", "context": "chang4_offline", "expires": null, "grace_remaining_seconds": 86400, "message": "License Server t\u1ea1m th\u1eddi kh\u00f4ng ph\u1ea3n h\u1ed3i \u2014 \u0111ang d\u00f9ng ch\u1ebf \u0111\u1ed9 offline grace (c\u00f2n 86400 gi\u00e2y).", "reason": "unreachable_grace_active", "status": "UNREACHABLE_GRACE"}
+[3c] Revoke C4_K3 HTTP=200 -> LicenseClient verify: {"allow": false, "checked_at_utc": "2026-12-03T05:59:46Z", "context": "chang4_post_revoke", "expires": null, "grace_remaining_seconds": null, "message": "License kh\u00f4ng h\u1ee3p l\u1ec7 / \u0111\u00e3 b\u1ecb thu h\u1ed3i \u2014 li\u00ean h\u1ec7 B\u00f2o (revoked).", "reason": "revoked", "status": "DENY"} cache_exists=False
+[3d] Kill-switch grace-clear C4_K2: pre_allow=True pre_cache=True ks_status=DENY ks_reason=revoked post_ks_cache=False restored_allow=True
+[4a] python3 -B tests/test_wo2_license_server.py rc=0
+    WO2 — GLOW Flow Link License Server v0.1.0 Four-Path Suite
+    ------------------------------------------------------------------------
+    PASS  NORMAL: 100% stdlib + 0700/0600 SQLite + CLI/HTTP verify + Tailscale bind — 100% stdlib + 0700/0600 SQLite + 0 plaintext + CLI/HTTP + Tailscale (<REDACTED_TAILSCALE_IP>) OK
+    PASS  FAILURE: missing/unknown/expired keys + immediate CLI revocation + audit_log — missing_key + unknown + expired + immediate CLI revoke + full audit_log OK
+    PASS  ADVERSARIAL: 0.0.0.0 bind blocked + 400 malformed/>8KB + SQLi + 429 rate limit — 0.0.0.0 bind blocked + 400 malformed/NaN/>8KB + SQLi safe + 429 rate limit OK
+    PASS  RECOVERY: rate-limit window recovery + restart persistence + key reissue — Rate-limit window recovery + SQLite restart persistence + key reissue OK
+    PASS  F-FL-01: server grace_hours=24 on allow/deny + CLI issue default no-expiry — GRACE_HOURS=24 on allow & all deny responses + default no-expiry issue OK
+    ------------------------------------------------------------------------
+    Ket qua WO2: 5/5 PASS
+[4b] python3 -O -B tests/test_wo2_license_server.py rc=0
+    WO2 — GLOW Flow Link License Server v0.1.0 Four-Path Suite
+    ------------------------------------------------------------------------
+    PASS  NORMAL: 100% stdlib + 0700/0600 SQLite + CLI/HTTP verify + Tailscale bind — 100% stdlib + 0700/0600 SQLite + 0 plaintext + CLI/HTTP + Tailscale (<REDACTED_TAILSCALE_IP>) OK
+    PASS  FAILURE: missing/unknown/expired keys + immediate CLI revocation + audit_log — missing_key + unknown + expired + immediate CLI revoke + full audit_log OK
+    PASS  ADVERSARIAL: 0.0.0.0 bind blocked + 400 malformed/>8KB + SQLi + 429 rate limit — 0.0.0.0 bind blocked + 400 malformed/NaN/>8KB + SQLi safe + 429 rate limit OK
+    PASS  RECOVERY: rate-limit window recovery + restart persistence + key reissue — Rate-limit window recovery + SQLite restart persistence + key reissue OK
+    PASS  F-FL-01: server grace_hours=24 on allow/deny + CLI issue default no-expiry — GRACE_HOURS=24 on allow & all deny responses + default no-expiry issue OK
+    ------------------------------------------------------------------------
+    Ket qua WO2: 5/5 PASS
+verdict: PASS

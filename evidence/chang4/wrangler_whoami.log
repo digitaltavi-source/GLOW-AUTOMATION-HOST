@@ -1,0 +1,44 @@
+
+ ⛅️ wrangler 4.170.0
+────────────────────
+Getting User settings...
+👋 You are logged in with an OAuth Token, associated with the email vernon.luan84@gmail.com.
+🔐 Credentials are stored in: <HOME>/.config/.wrangler/config/default.toml
+┌───────────────────────────────────┬──────────────────────────────────┐
+│ Account Name                      │ Account ID                       │
+├───────────────────────────────────┼──────────────────────────────────┤
+│ Vernon.luan84@gmail.com's Account │ f0bb98544055e7b6534d7c221cad25ee │
+└───────────────────────────────────┴──────────────────────────────────┘
+🔓 Token Permissions:
+Scope (Access)
+- user (read)
+- offline_access 
+- k2.read 
+- k2.write 
+- account (read)
+- workers (write)
+- workers_kv (write)
+- workers_routes (write)
+- workers_scripts (write)
+- workers_tail (read)
+- d1 (write)
+- pages (write)
+- zone (read)
+- ssl_certs (write)
+- ai (write)
+- ai-search (write)
+- ai-search (run)
+- agent-memory (write)
+- queues (write)
+- pipelines (write)
+- secrets_store (write)
+- artifacts (write)
+- flagship (write)
+- containers (write)
+- cloudchamber (write)
+- connectivity (admin)
+- email_routing (write)
+- email_sending (write)
+- browser (write)
+- challenge-widgets.write 
+- billing (write)

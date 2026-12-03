@@ -1,0 +1,10 @@
+=== F-H3-06: Chang 3 Deliverables Fresh SHA-256 / Size / Lines Recheck ===
+<HOME>/glow-flow-link/evidence/chang3/HOST_REPORT.json | bytes=13087 | lines=296 | sha256=39cd125d459abd30217b4e520f9e81dd40e31ee5a284bd4046a53b61a3941f90
+<HOME>/glow-flow-link/evidence/chang3/HOST_SUMMARY.txt | bytes=4486 | lines=45 | sha256=27b872622e526c20e3e0f347494708979694c1e70a6703ffc0cdad0c9adfc380
+<HOME>/glow-flow-link/host-ui/dist/glow-auto-host-ui-v0.2.0.zip | bytes=6269 | lines=20 | sha256=40e75e5bbd4da158cf503c6e73b4d14ef548f368b136276d6c741c51b4be1d59
+<HOME>/Desktop/BAO-CAO-AUDITOR-CHANG3-HOST-20261202.md | bytes=26623 | lines=219 | sha256=b361363e8e5899d8f9e1e8c0a294acfa3a73ee8935906da81134faaf007c7c28
+--- Expected from Desktop BAO-CAO-AUDITOR-CHANG3-HOST-20261202.md & HOST_REPORT.json ---
+HOST_REPORT.json expected: 13087 bytes | 39cd125d459abd30217b4e520f9e81dd40e31ee5a284bd4046a53b61a3941f90
+HOST_SUMMARY.txt expected: 4486 bytes | 27b872622e526c20e3e0f347494708979694c1e70a6703ffc0cdad0c9adfc380
+glow-auto-host-ui-v0.2.0.zip expected: 6269 bytes | 40e75e5bbd4da158cf503c6e73b4d14ef548f368b136276d6c741c51b4be1d59
+BAO-CAO-AUDITOR-CHANG3-HOST-20261202.md: Desktop handoff (fresh baseline recorded above)

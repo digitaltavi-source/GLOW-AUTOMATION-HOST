@@ -1,0 +1,21 @@
+{
+  "access_token_preview": "eyJh***d7sI",
+  "auth_state": "AUTHORIZED",
+  "base_url": "https://peachpuff-frog-205135.hostingersite.com",
+  "client_id": "glow-dcr-2a3dcc47-e3a2-46a2-a5e6-e2cdc90cf600",
+  "expires_at": 1796281243.9179366,
+  "expires_at_utc": "2026-12-03T07:00:43Z",
+  "has_operator_scope": true,
+  "local_config_path": "<HOME>/glow-auto-v1/config.local.json",
+  "mcp_endpoint": "https://peachpuff-frog-205135.hostingersite.com/mcp-v2",
+  "receipt_log_path": "<HOME>/glow-auto-v1/data/mcp_oauth_receipts.jsonl",
+  "redirect_mode": "loopback",
+  "redirect_uri": "http://127.0.0.1:18099/callback",
+  "refresh_token_preview": "gvr1***MjP0",
+  "scopes": [
+    "video.run",
+    "video.accept",
+    "studio.mission.write",
+    "studio.connector.custom"
+  ]
+}

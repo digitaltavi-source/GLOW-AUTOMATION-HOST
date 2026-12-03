@@ -1,0 +1,365 @@
+{
+  "command_id": "BUILDER-CMD-GLOW-AUTO-CHANG4-20261203",
+  "generated_utc": "2026-12-03T06:08:28Z",
+  "platform": "Ubuntu Linux",
+  "branch": "feat/chang3-host-cloudflare",
+  "starting_commit_sha": "9f14bba16fc016526d0418bb9a1cc14fc9f0f89f",
+  "origin_main_commit_sha": "22bda4feb5d3d16939c65ae12128a5032b7c11ca",
+  "public_repo": "https://github.com/digitaltavi-source/GLOW-AUTOMATION-HOST",
+  "account": {
+    "email": "vernon.luan84@gmail.com",
+    "account_id": "f0bb98544055e7b6534d7c221cad25ee",
+    "plan": "Cloudflare Workers Free ($0)",
+    "cost_usd": 0,
+    "credit_card_prompts": 0,
+    "credits_spent": 0
+  },
+  "worker_live": {
+    "name": "glow-auto-host",
+    "url": "https://glow-auto-host.vernon-luan84.workers.dev",
+    "version_id": "6baf7e94-3fb2-4c57-a82e-b573f567d8d4",
+    "redeployed": false,
+    "secrets_rotated": false
+  },
+  "godfather_skills_governance": {
+    "max_selected_per_phase": 4,
+    "phases": [
+      {
+        "phase": "PHASE_A_PREFLIGHT_AND_LIVE_REVERIFY",
+        "selected": [
+          "01-glow-mindset (3.4.0-rc1)",
+          "02-glow-truth (2.5.0-rc1)",
+          "04-glow-auditor (1.4.0-rc1)",
+          "07-glow-conductor (1.2.0-rc1)"
+        ],
+        "scope": "Preflight, §0b F-H3-01..07 live re-verification, §1 Studio token check, §2 V3 MCP seam E2E, §3 D2 offline gate check"
+      },
+      {
+        "phase": "PHASE_B_WORKSPACE_ADAPTER_AND_PACKAGING",
+        "selected": [
+          "01-glow-mindset (3.4.0-rc1)",
+          "02-glow-truth (2.5.0-rc1)",
+          "03-glow-eng (1.6.0-rc1)",
+          "07-glow-conductor (1.2.0-rc1)"
+        ],
+        "scope": "§4 stdlib Pull Queue workspace_adapter implementation, Four-Path tests, live E2E + key cleanup, §5 hygiene scan & commit"
+      }
+    ],
+    "loaded_skills": [
+      {
+        "id": "01-glow-mindset",
+        "version": "3.4.0-rc1",
+        "status": "APPLIED",
+        "application": "Applied ordered M1..M7 lenses, Four-Path falsification (NORMAL/FAILURE/ADVERSARIAL/RECOVERY) on workspace_adapter, and post-action disk readback SHA-256 verification."
+      },
+      {
+        "id": "02-glow-truth",
+        "version": "2.5.0-rc1",
+        "status": "APPLIED",
+        "application": "Enforced GLOW-EIG-001 live source inspection, exact revoke response schema reporting (ok=true, revoked_count=1), honest D2 stop gate, honest ephemeral V3 loopback note, and SELF_REVIEW != INDEPENDENT_AUDIT claim ceiling."
+      },
+      {
+        "id": "03-glow-eng",
+        "version": "1.6.0-rc1",
+        "status": "APPLIED",
+        "application": "Applied C01-C12 cleanroom engineering: 100% Python stdlib, zero bare assert (-B and -O -B identical), VF-001 safe IDs, VF-003 LF-normalized atomic writes with .partial cleanup, path/symlink containment, and Trash-only retirement via gio trash."
+      },
+      {
+        "id": "04-glow-auditor",
+        "version": "1.4.0-rc1",
+        "status": "APPLIED",
+        "application": "Applied G1-G8 evidence-bounded live re-verification of all 7 Kit findings F-H3-01..F-H3-07 without mutating old Chặng 3 reports or redeploying Worker 6baf7e94."
+      },
+      {
+        "id": "07-glow-conductor",
+        "version": "1.2.0-rc1",
+        "status": "APPLIED",
+        "application": "Applied Intake->Route->Load->Apply->Execute->Verify->Answer orchestration, 2 sequential phases respecting MAX_SELECTED=4, owns_factory_flow=false plane separation, and strict C12 authority gates."
+      },
+      {
+        "id": "05-glow-review",
+        "version": "NOT_MATERIAL",
+        "status": "NOT_MATERIAL",
+        "reason": "Builder execution and live integration mission, not an independent PR/diff code-review engagement."
+      },
+      {
+        "id": "06-glow-godfinder",
+        "version": "NOT_MATERIAL",
+        "status": "NOT_MATERIAL",
+        "reason": "No new external skill discovery, vetting, or skill compilation required."
+      }
+    ]
+  },
+  "s0b_fh3_reverification": {
+    "F-H3-01": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_01_license_lifecycle.log",
+      "c4_k1_prefix": "69575e05",
+      "c4_k2_prefix": "a3ba9a55",
+      "summary": "Demo key C4_K1 bound machine-A (ok + Ed25519 lease), blocked machine-B (machine_mismatch), revoked (HTTP 200 ok=true, revoked_count=1), post-revoke denied (revoked, lease=null); re-issued test key C4_K2 allowed on machine-A."
+    },
+    "F-H3-02": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_02_kill_switch.log",
+      "summary": "3-state live kill-switch on C4_K2: OFF -> allow=true/ok; ON (chang4-fh3-02-live-check) -> allow=false/revoked/kill_switch=true; OFF (chang4-fh3-02-cleared) -> allow=true/ok."
+    },
+    "F-H3-03": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_03_lease_and_wo2.log",
+      "c4_k3_prefix": "058ae2db",
+      "ed25519_offline_valid": true,
+      "ed25519_ttl_seconds": 86400,
+      "ed25519_tamper_rejected": true,
+      "real_license_client_online_mode": "0o600",
+      "real_license_client_offline_grace": "UNREACHABLE_GRACE",
+      "real_license_client_cache_wiped_on_revoke": true,
+      "real_license_client_cache_wiped_on_kill_switch": true,
+      "wo2_python_B": "5/5 PASS",
+      "wo2_python_O_B": "5/5 PASS"
+    },
+    "F-H3-04": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_04_pull_queue.log",
+      "empty_poll_before_rows_read": 0,
+      "idempotency_key": "chang4-fh304-idem-001",
+      "idempotent_replay_verified": true,
+      "concurrent_rounds_passed": 3,
+      "concurrent_winners": [
+        {
+          "round": 1,
+          "winner": "agent-c4-a-r1",
+          "job_id": "job_5afe64d7c58deb2c9211a82b"
+        },
+        {
+          "round": 2,
+          "winner": "agent-c4-b-r2",
+          "job_id": "job_0e4ce7650936a9a9a7e7804e"
+        },
+        {
+          "round": 3,
+          "winner": "agent-c4-b-r3",
+          "job_id": "job_71d8af9f4f5b91f19a5f74c2"
+        }
+      ],
+      "empty_poll_after_rows_read": 0,
+      "mp4_binary_bytes_sent": 0
+    },
+    "F-H3-05": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_05_scrub_verify.log",
+      "origin_main_sha": "22bda4feb5d3d16939c65ae12128a5032b7c11ca",
+      "rev_list_count": 1,
+      "git_log_p_leak_hits": 0,
+      "git_grep_leak_hits": 0
+    },
+    "F-H3-06": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_06_sha_recheck.log",
+      "deliverables": {
+        "evidence/chang3/HOST_REPORT.json": {
+          "bytes": 13087,
+          "lines": 296,
+          "sha256": "39cd125d459abd30217b4e520f9e81dd40e31ee5a284bd4046a53b61a3941f90",
+          "match_reported": true
+        },
+        "evidence/chang3/HOST_SUMMARY.txt": {
+          "bytes": 4486,
+          "lines": 45,
+          "sha256": "27b872622e526c20e3e0f347494708979694c1e70a6703ffc0cdad0c9adfc380",
+          "match_reported": true
+        },
+        "host-ui/dist/glow-auto-host-ui-v0.2.0.zip": {
+          "bytes": 6269,
+          "lines": 20,
+          "sha256": "40e75e5bbd4da158cf503c6e73b4d14ef548f368b136276d6c741c51b4be1d59",
+          "match_reported": true
+        },
+        "<HOME>/Desktop/BAO-CAO-AUDITOR-CHANG3-HOST-20261202.md": {
+          "bytes": 26623,
+          "lines": 219,
+          "sha256": "b361363e8e5899d8f9e1e8c0a294acfa3a73ee8935906da81134faaf007c7c28",
+          "note": "Desktop handoff report (no self-hash inside file; freshly hashed baseline)"
+        }
+      }
+    },
+    "F-H3-07": {
+      "verdict": "PASS",
+      "evidence": "evidence/chang4/fh3_07_bundle_reconcile.log",
+      "phase_3b_initial_deploy": "2bab8d75 (42.78 KiB / 8.95 KiB gzip; superseded by 12 rolling DEPLOY_NONCE deploys c1..c12 adding cold/warm isolate counter)",
+      "live_active_deploy": "6baf7e94-3fb2-4c57-a82e-b573f567d8d4",
+      "live_upload_kib": 44.55,
+      "live_gzip_kib": 9.42,
+      "live_traffic_percent": 100
+    }
+  },
+  "s1_studio_port_a": {
+    "verdict": "PASS",
+    "credits_spent": 0,
+    "http_status": 200,
+    "tool_count": 23,
+    "scopes": [
+      "video.run",
+      "video.accept",
+      "studio.mission.write",
+      "studio.connector.custom"
+    ],
+    "studio_admin_present": false,
+    "has_operator_scope": true,
+    "reauth_needed": false,
+    "post_refresh_expires_at_utc": "2026-12-03T07:00:43Z",
+    "evidence": [
+      "evidence/chang4/token_live_status.log",
+      "evidence/chang4/token_live_list_tools.log"
+    ]
+  },
+  "s2_factory_mcp_seam": {
+    "verdict": "PASS",
+    "credits_spent": 0,
+    "architecture_note": "GLOW-VIDEO-V3 has no always-on daemon; started unmodified on-disk WO-SEAM-1 loopback Streamable HTTP server ephemerally on 127.0.0.1:<ephemeral_port> with isolated /tmp state dir, ran 1 real E2E JSON-RPC 2.0 roundtrip via V3McpSeamClient, shut down cleanly, and trashed /tmp state via gio trash.",
+    "protocol_version": "2025-03-26",
+    "seam_contract": "GLOW_V3_MCP_SEAM_CONTRACT_V1 (1.0.0)",
+    "tool_count": 6,
+    "probe_status": "OK",
+    "job_id": "job_2921807f1ca74d31762aac15b5d7fff1",
+    "idempotent_replay_verified": true,
+    "receipt_status": "DONE",
+    "receipt_file_sha256": "731bc47ce13a631f895a20b4b9013bcc9c39b525e6a5d6593a1d21e4f3c2f878",
+    "v3_repo_head": "a5b6553c4e334ae2f7ec7a0260eb3606a541eb5e",
+    "v3_repo_clean": true,
+    "seam_sandbox_head": "3d1e95e4b428b75f59b90ee3bf3348a73570e991",
+    "seam_sandbox_clean": true,
+    "evidence": "evidence/chang4/s2_factory_mcp_seam.log"
+  },
+  "s3_flow_gemini_d2": {
+    "verdict": "STOPPED_AT_GATE",
+    "status_vi": "DỪNG: chờ Bòo đăng nhập D2",
+    "port_9223_status": "TOOL_OFFLINE",
+    "tcp_connections_to_9222": 0,
+    "profile_dir_stat": "700 2026-12-02 16:57:57 +0700 directory",
+    "credits_spent": 0,
+    "evidence": "evidence/chang4/s3_d2_gate_check.log"
+  },
+  "s4_workspace_adapter": {
+    "verdict": "PASS",
+    "credits_spent": 0,
+    "observed_ubuntu_workspace_entrypoints": [
+      "/glow/platform/GLOW-WORKSTATION-PLATFORM/glow-workstation-ai-core",
+      "/glow/platform/GLOW-WORKSTATION-PLATFORM/glow-workstation-ai-core/orchestrator/job_harvester.py",
+      "<HOME>/.config/systemd/user/glow-workstation-portal.service (inactive, :18085 not listening)",
+      "/glow-sandbox/ai_workspace/"
+    ],
+    "prior_pull_client_existed": false,
+    "added_files": [
+      "workspace_adapter/__init__.py",
+      "workspace_adapter/pull_worker.py",
+      "tests/test_workspace_adapter.py"
+    ],
+    "unit_tests": {
+      "python3_B": "4/4 PASS",
+      "python3_O_B": "4/4 PASS",
+      "four_paths_covered": [
+        "NORMAL",
+        "FAILURE",
+        "ADVERSARIAL",
+        "RECOVERY"
+      ]
+    },
+    "live_e2e": {
+      "idempotency_key": "chang4-ws-e2e-001",
+      "job_id": "job_1d9fa50a1cd76d0de3e54490",
+      "agent_id": "ubuntu-workspace-01",
+      "local_path_receipt": "chang4_host_jobs/job_1d9fa50a1cd76d0de3e54490.manifest.json",
+      "disk_output_path": "/glow-sandbox/ai_workspace/chang4_host_jobs/job_1d9fa50a1cd76d0de3e54490.manifest.json",
+      "bytes": 471,
+      "sha256_disk_rest_mcp_match": "c11f938bf3666093735f81aca1fd3d0922ff8649f2891cf37bfa9fb434a1da3c",
+      "mcp_fetch_result_match": true,
+      "binary_bytes_sent": 0,
+      "empty_poll_after_rows_read": 0
+    },
+    "live_d1_cleanup": {
+      "active_keys_remaining": 0,
+      "revoked_prefixes": [
+        "69575e05",
+        "a3ba9a55",
+        "058ae2db"
+      ]
+    },
+    "evidence": "evidence/chang4/s4_workspace_adapter_e2e.log"
+  },
+  "hostinger_ui_status_s06a": "READY_WAITING_FOR_BOO_HPANEL_UPLOAD (chờ Bòo upload host-ui/dist/glow-auto-host-ui-v0.2.0.zip)",
+  "windows_companion_note": "BUILDER-CMD-GLOW-AUTO-CHANG4-WINDOWS-20261203 belongs exclusively on Bòo's Windows machine; no Windows .exe cross-build was attempted on Ubuntu Linux.",
+  "non_regression_isolation": {
+    "glow_auto_v1_head": "3a72d506da2e9d1ded79634b8d408472a0b15e0b",
+    "glow_auto_v1_tracked_edits": 0,
+    "glow_auto_spike_health": "HTTP 200",
+    "glow_auto_host_health": "HTTP 200 (version 6baf7e94-3fb2-4c57-a82e-b573f567d8d4)",
+    "chang3_reports_untouched": true
+  },
+  "claim_ceiling": "TOOL_OBSERVED_LOCAL + LIVE_CLOUDFLARE_FREE_TELEMETRY (SELF_REVIEW != INDEPENDENT_AUDIT)",
+  "artifacts_manifest": {
+    "evidence/chang4/wrangler_whoami.log": {
+      "bytes": 1731,
+      "sha256": "b8f30d79dce42a44731bb88717a8f8a4c0021b6ea16763e22ae766c8bea62f90"
+    },
+    "evidence/chang4/fh3_01_license_lifecycle.log": {
+      "bytes": 4188,
+      "sha256": "8e3b235b8143fb1ea6fe3a2ff8e2b28dc249e37990359ca090590179a0ebb9f2"
+    },
+    "evidence/chang4/fh3_02_kill_switch.log": {
+      "bytes": 3506,
+      "sha256": "3abd5e49c90c540f7712e4679cc585dd77c4385a6115b02c65a199a8757e60aa"
+    },
+    "evidence/chang4/fh3_03_lease_and_wo2.log": {
+      "bytes": 5925,
+      "sha256": "6b32f1327b498eb7e5b0460ef100d6795174abe051ab8b02f3701c0b163b5a05"
+    },
+    "evidence/chang4/fh3_04_pull_queue.log": {
+      "bytes": 5102,
+      "sha256": "fbb3eb0e0a32952d33d1786964b4bc6ebb331e53814f36e67c0c7a53ac02c7c5"
+    },
+    "evidence/chang4/fh3_05_scrub_verify.log": {
+      "bytes": 186,
+      "sha256": "9c99ec6ecb2cfc9d6c5d09711ecf1eeb53308bc387b3ac82cb68bb9cbea789b4"
+    },
+    "evidence/chang4/fh3_06_sha_recheck.log": {
+      "bytes": 1206,
+      "sha256": "4ea28a86a302b6e9064eb5d734e0ae5026864caa43a22894e30607cb082c6ab8"
+    },
+    "evidence/chang4/fh3_07_bundle_reconcile.log": {
+      "bytes": 7142,
+      "sha256": "2154ad5cb384ec31aaaa731febed7a87227071dff6c1ed9d42e4fee68cc84246"
+    },
+    "evidence/chang4/token_live_status.log": {
+      "bytes": 768,
+      "sha256": "f92700c84a3c31e88819118fcae2e518aa3a4d3afb8e3fa542a8557a8cb8bb57"
+    },
+    "evidence/chang4/token_live_list_tools.log": {
+      "bytes": 1000,
+      "sha256": "ac844d87803fc7743ddeb4f7ce4f6716267bda9540b8a75aa865843205f16286"
+    },
+    "evidence/chang4/s2_factory_mcp_seam.log": {
+      "bytes": 6540,
+      "sha256": "1e80385b3e0c4f25c46c739d686bcc614bc0ef161dd1104876375cf9db9df823"
+    },
+    "evidence/chang4/s3_d2_gate_check.log": {
+      "bytes": 928,
+      "sha256": "8e0e67e208dc01e8151c6164fd35426eb33c260e40f9c14322f0d2c030e22f23"
+    },
+    "evidence/chang4/s4_workspace_adapter_e2e.log": {
+      "bytes": 4650,
+      "sha256": "da7b788e5eee05dfc6d635642ea397aac3e97c4becffd8be595d5fcaf21ea687"
+    },
+    "workspace_adapter/__init__.py": {
+      "bytes": 124,
+      "sha256": "287dd333a0288e689f5f2a8027d49dc42ac5c126736ba440e3db124bf7e1935b"
+    },
+    "workspace_adapter/pull_worker.py": {
+      "bytes": 23254,
+      "sha256": "7385824cba316c202f84c0e21aa04801c51f58abba8b831198e0a07c1fa1d83a"
+    },
+    "tests/test_workspace_adapter.py": {
+      "bytes": 17579,
+      "sha256": "3f692f31c7e29311ea42a3b1cd9ca3021c5289b9f446c810856155b9cda27dc9"
+    }
+  }
+}
