@@ -51,3 +51,53 @@ auto_retry_allowed: false
 verdict: PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_CREDITS_REFUNDED
 clip_generated: false
 credits_spent: 0
+
+=== S3 ATTEMPT 2: Chrome D2 Restarted Cleanly with --disable-extensions ===
+ts_utc_start: 2026-12-03T06:46:49Z
+ts_utc_end: 2026-12-03T06:48:30Z
+job_id: chang4-d2-flow-clip-02
+hard_credit_cap: 10
+auto_retry_allowed: false
+
+[1] PRE-RUN ISOLATION & ZERO-EXTENSION PROOF
+  - ss_listen_9223: 127.0.0.1:9223 chrome pid=1604738
+  - ss_listen_9222: 127.0.0.1:9222 chrome pid=4457 (main Chrome — NEVER TOUCHED)
+  - pid_9223_ne_pid_9222: true (1604738 != 4457)
+  - ss_established_9222_before: 0
+  - extensions_in_9223_json_list: 0
+  - resolver_call: flow_runner._resolve_cdp_url(pconf, allow_main_chrome=False)
+  - resolved_cdp_host: ws://127.0.0.1:9223
+  - resolved_matches_9223_json_version: true
+
+[2] CREDIT BALANCE BEFORE ATTEMPT 2
+  - credit_balance_before: 50 ("50 Google Flow credits", "Credits refresh daily at 11:06 AM")
+  - local_screenshot_outside_public_repo: /glow-sandbox/ai_workspace/chang4_d2_evidence/d2_attempt2_credits_before.png
+  - local_screenshot_sha256: f26e176300c99289fc5f82c314b5fa0fb222f5f92c7a82e36f49193ad0664724
+
+[3] SINGLE GENERATION ATTEMPT (MAX 10 CREDITS, ZERO AUTO-RETRY, SMART BLOCKER DETECTION)
+  - 06:47:55Z Opened new Flow project: https://flow.google.com/u/0/project/b530708f-8742-4d1d-af78-a6502cb0934a
+  - 06:48:00Z Configured Video / Frames / 16:9 / Veo 3.1 - Lite / x1 -> Flow UI credit quote verified: "10 credits" (parsed=10 <= 10 cap)
+  - 06:48:12Z Uploaded start frame step4_clip1_start_frame.png successfully
+  - 06:48:13Z Filled prompt and clicked Start generation ONCE (0 retries allowed)
+  - 06:48:18Z (+5.14s) EARLY BLOCKER DETECTED & STOPPED IMMEDIATELY:
+      "Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues. Please visit the Help Center for more information. You will be refunded for this generation. It may take several minutes for your refund to appear."
+  - local_blocked_screenshot_outside_public_repo: /glow-sandbox/ai_workspace/chang4_d2_evidence/d2_attempt2_blocked.png
+  - local_blocked_screenshot_sha256: a45bdf527ba448957e046c33334e69b718a16990567667f73773f4db8e90f142
+
+[4] CREDIT BALANCE AFTER ATTEMPT 2 & POST-RUN ISOLATION PROOF
+  - credit_balance_after: 50 ("50 Google Flow credits" — refunded)
+  - credits_used: 0 (50 - 50 = 0)
+  - local_after_screenshot_outside_public_repo: /glow-sandbox/ai_workspace/chang4_d2_evidence/d2_attempt2_credits_after.png
+  - local_after_screenshot_sha256: 7997ed641ba5eb4dfc2eb0997c2bce0fa69ba5a81cfd7bd39af744227de4cc3a
+  - ss_established_9222_after: 0 (0 new TCP connections to main Chrome :9222)
+
+[5] CONTROLLED A/B FALSIFICATION CONCLUSION (C08)
+  - Hypothesis H1 ("Browser extension alone caused the Flow unusual-activity block"): FALSIFIED. Removing 100% of extensions (0 chrome-extension:// targets, widget gone in screenshot) produced the identical block in 5.14s.
+  - Remaining corroborated mechanism: Google Flow reCAPTCHA v3/Enterprise risk scoring ("This site is protected by reCAPTCHA") on a brand-new zero-history D2 Chrome profile + Playwright CDP automation on the 50-credit free-tier secondary account.
+  - Recommended non-destructive next checks for Boo/Kit:
+    (a) Manual mouse click Generate once inside D2 Chrome on project b530708f-8742-4d1d-af78-a6502cb0934a (without Playwright attached) to separate fresh-profile/account reCAPTCHA risk vs CDP automation signal.
+    (b) Prefer official Gemini/Veo API or Studio Port A for deterministic production generation without browser reCAPTCHA friction.
+
+attempt2_verdict: PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_EXTENSIONS_0_CREDITS_REFUNDED
+attempt2_clip_generated: false
+attempt2_credits_spent: 0

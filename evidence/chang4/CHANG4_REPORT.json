@@ -1,6 +1,6 @@
 {
   "command_id": "BUILDER-CMD-GLOW-AUTO-CHANG4-20261203",
-  "generated_utc": "2026-12-03T06:42:51Z",
+  "generated_utc": "2026-12-03T06:49:49Z",
   "platform": "Ubuntu Linux",
   "branch": "feat/chang3-host-cloudflare",
   "starting_commit_sha": "9f14bba16fc016526d0418bb9a1cc14fc9f0f89f",
@@ -231,36 +231,64 @@
     "evidence": "evidence/chang4/s2_factory_mcp_seam.log"
   },
   "s3_flow_gemini_d2": {
-    "verdict": "PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_CREDITS_REFUNDED",
-    "status_vi": "DỪNG TRUNG THỰC TẠI §3: D2 :9223 gắn CDP + nạp UI + chọn Veo 3.1 - Lite (10 credits) + upload start frame + bấm Generate 1 lần thành công; Google Flow chặn bằng cảnh báo 'Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues.' và đã hoàn 100% credit (50 -> 50, 0 credit tiêu thụ, 0 auto-retry).",
-    "isolation_verified": {
-      "pid_9223": 1598965,
-      "pid_9222": 4457,
-      "pid_9223_ne_pid_9222": true,
-      "profile_dir_mode": "700",
-      "resolver_matches_9223_json_version": true,
-      "tcp_connections_to_9222_before": 0,
-      "tcp_connections_to_9222_after": 0
-    },
-    "job_id": "chang4-d2-flow-clip-01",
-    "flow_project_url": "https://flow.google.com/u/0/project/805caec8-05cc-42ce-9690-3e2997972a17",
-    "ui_credit_quote_verified": "10 credits (<= 10 cap)",
-    "credit_balance_before": 50,
-    "credit_balance_after": 50,
-    "credits_used": 0,
-    "retries_after_generate": 0,
+    "verdict": "PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_FALSIFIED_EXTENSION_HYPOTHESIS_0_CREDITS_REFUNDED",
+    "status_vi": "DỪNG TRUNG THỰC SAU 2 LẦN THỬ CÓ KIỂM SOÁT (A/B): Cả Attempt 1 (có extension) và Attempt 2 (--disable-extensions, 0 extension) đều gắn CDP D2 :9223 sạch, cách ly tuyệt đối :9222 (0 TCP), xác thực quote 10 credits, upload start frame, bấm Generate đúng 1 lần (0 auto-retry); Google Flow chặn ngay trong 5.14s với 'Failed — We noticed some unusual activity... You will be refunded' và hoàn 100% credit (50 -> 50, tổng 0 credit tiêu thụ).",
+    "attempts": [
+      {
+        "attempt": 1,
+        "job_id": "chang4-d2-flow-clip-01",
+        "pid_9223": 1598965,
+        "pid_9222": 4457,
+        "extensions_present": 1,
+        "flow_project_url": "https://flow.google.com/u/0/project/805caec8-05cc-42ce-9690-3e2997972a17",
+        "ui_credit_quote_verified": "10 credits (<= 10 cap)",
+        "credit_balance_before": 50,
+        "credit_balance_after": 50,
+        "credits_used": 0,
+        "retries_after_generate": 0,
+        "tcp_connections_to_9222_before": 0,
+        "tcp_connections_to_9222_after": 0,
+        "verdict": "PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_CREDITS_REFUNDED",
+        "local_screenshots_sha256": {
+          "before": "5160ed4cac16299afd7add97c0bc7e88aad4ecd3659d4d981f318cd05f9e9d86",
+          "project_error": "457e185d71fdf78b43f079c1690c90ea95f4625805b5f37aef7f30e147bf9726",
+          "after": "2a868242a1baa6c9fd11a11295f79d6b7a8d5cec2ae823c8af6bc3db90201763"
+        }
+      },
+      {
+        "attempt": 2,
+        "job_id": "chang4-d2-flow-clip-02",
+        "pid_9223": 1604738,
+        "pid_9222": 4457,
+        "extensions_present": 0,
+        "chrome_launch_mode": "--disable-extensions",
+        "resolver_matches_9223_json_version": true,
+        "flow_project_url": "https://flow.google.com/u/0/project/b530708f-8742-4d1d-af78-a6502cb0934a",
+        "ui_credit_quote_verified": "10 credits (<= 10 cap)",
+        "generation_elapsed_seconds": 5.14,
+        "credit_balance_before": 50,
+        "credit_balance_after": 50,
+        "credits_used": 0,
+        "retries_after_generate": 0,
+        "tcp_connections_to_9222_before": 0,
+        "tcp_connections_to_9222_after": 0,
+        "verdict": "PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_EXTENSIONS_0_CREDITS_REFUNDED",
+        "local_screenshots_sha256": {
+          "before": "f26e176300c99289fc5f82c314b5fa0fb222f5f92c7a82e36f49193ad0664724",
+          "blocked": "a45bdf527ba448957e046c33334e69b718a16990567667f73773f4db8e90f142",
+          "after": "7997ed641ba5eb4dfc2eb0997c2bce0fa69ba5a81cfd7bd39af744227de4cc3a"
+        }
+      }
+    ],
+    "total_credits_used_s3": 0,
     "clip_generated": false,
     "blocker_message_exact": "Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues. Please visit the Help Center for more information. You will be refunded for this generation.",
+    "controlled_ab_conclusion": "FALSIFIED extension-only hypothesis (0 extensions in Attempt 2 reproduced identical block in 5.14s). Corroborated mechanism is Google Flow reCAPTCHA v3/Enterprise risk scoring on fresh zero-history D2 Chrome profile + Playwright CDP automation on 50-credit free-tier secondary account.",
     "observed_engineering_findings": [
-      "Active Chrome extension detected in D2 profile (chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd/background.js + floating page widget); disabling extensions in D2 profile recommended before retrying.",
+      "Attempt 2 (--disable-extensions, 0 extensions) falsified extension-only root cause: identical unusual-activity block in 5.14s, 100% refunded (50 -> 50).",
       "Non-PRO 50-credit secondary account avatar uses a[role='button'][aria-label^='Google Account:'] instead of PRO [role='button'][aria-label='Account details'].",
       "glow-auto-v1 flow_runner._check_flow_runtime_errors only scans [role='alert']/.mat-mdc-snack-bar-label and missed the inline Failed card (kaizen candidate for future authorized glow-auto-v1 pass; 0 edits made here)."
     ],
-    "local_screenshots_outside_public_repo": {
-      "before_sha256": "5160ed4cac16299afd7add97c0bc7e88aad4ecd3659d4d981f318cd05f9e9d86",
-      "project_error_sha256": "457e185d71fdf78b43f079c1690c90ea95f4625805b5f37aef7f30e147bf9726",
-      "after_sha256": "2a868242a1baa6c9fd11a11295f79d6b7a8d5cec2ae823c8af6bc3db90201763"
-    },
     "evidence": [
       "evidence/chang4/s3_d2_gate_check.log",
       "evidence/chang4/s3_d2_live_clip.log"
@@ -379,8 +407,8 @@
       "sha256": "8e0e67e208dc01e8151c6164fd35426eb33c260e40f9c14322f0d2c030e22f23"
     },
     "evidence/chang4/s3_d2_live_clip.log": {
-      "bytes": 4004,
-      "sha256": "6d8f0c51af156c10e83f43d867c671762a0a628728f8d7b3e3378e78fafb047e"
+      "bytes": 7629,
+      "sha256": "e5cddec6fe328887acf27c0dc8ef9114f31b892d4009de7a2b093441f953b048"
     },
     "evidence/chang4/s06a_hostinger_ui_live.log": {
       "bytes": 571,
