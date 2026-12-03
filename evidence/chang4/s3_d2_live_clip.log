@@ -1,0 +1,53 @@
+=== S3: Flow/Gemini via Chrome D2 (:9223) Live Execution Log ===
+ts_utc_start: 2026-12-03T06:32:34Z
+ts_utc_end: 2026-12-03T06:41:31Z
+job_id: chang4-d2-flow-clip-01
+hard_credit_cap: 10
+auto_retry_allowed: false
+
+[1] PRE-RUN ISOLATION & CDP RESOLVER PROOF
+  - ss_listen_9223: 127.0.0.1:9223 chrome pid=1598965
+  - ss_listen_9222: 127.0.0.1:9222 chrome pid=4457 (main Chrome — NEVER TOUCHED)
+  - pid_9223_ne_pid_9222: true (1598965 != 4457)
+  - ss_established_9222_before: 0
+  - profile_dir: <HOME>/.config/glow-flow-chrome (mode=700)
+  - resolver_call: flow_runner._resolve_cdp_url(pconf, allow_main_chrome=False)
+  - resolved_cdp_host: ws://127.0.0.1:9223
+  - resolved_matches_9223_json_version: true
+  - d2_browser_version: Chrome/157.0.8103.78
+  - observed_extension_in_d2_profile: chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd/background.js
+
+[2] CREDIT BALANCE BEFORE GENERATING (D2 :9223 ONLY)
+  - credit_balance_before: 50 ("50 Google Flow credits", "Credits refresh daily at 11:06 AM")
+  - html_lang: en
+  - has_new_project_button: true
+  - local_screenshot_outside_public_repo: /glow-sandbox/ai_workspace/chang4_d2_evidence/d2_credits_before.png
+  - local_screenshot_sha256: 5160ed4cac16299afd7add97c0bc7e88aad4ecd3659d4d981f318cd05f9e9d86
+
+[3] SINGLE GENERATION ATTEMPT (MAX 10 CREDITS, ZERO AUTO-RETRY)
+  - 06:35:33Z [STAGE=login] Attached to D2 :9223 (in-memory union login_indicator for non-PRO secondary account; 0 edits to glow-auto-v1)
+  - 06:35:41Z [STAGE=setup] Opened new Flow project: https://flow.google.com/u/0/project/805caec8-05cc-42ce-9690-3e2997972a17
+  - 06:35:47Z [STAGE=setup] Selected Video / Frames / 16:9 / Veo 3.1 - Lite / x1 -> Flow UI credit quote verified: "10 credits" (<= 10 cap)
+  - 06:35:59Z [STAGE=upload] Uploaded start frame step4_clip1_start_frame.png successfully
+  - 06:36:00Z [STAGE=generating] Filled motion prompt and clicked Start generation ONCE (zero retries)
+  - 06:41:09Z [INSPECT] Read-only DOM + visual screenshot of project tab observed inline Google Flow error card:
+      "Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues. Please visit the Help Center for more information. You will be refunded for this generation. It may take several minutes for your refund to appear."
+  - 06:41:21Z [STOP] Cancelled polling task immediately; obeyed HARD STOP (0 retries after Generate; no synthetic fallback MP4).
+  - local_error_screenshot_outside_public_repo: /glow-sandbox/ai_workspace/chang4_d2_evidence/d2_project_inspect.png
+  - local_error_screenshot_sha256: 457e185d71fdf78b43f079c1690c90ea95f4625805b5f37aef7f30e147bf9726
+
+[4] CREDIT BALANCE AFTER & POST-RUN ISOLATION PROOF
+  - credit_balance_after: 50 ("50 Google Flow credits" — refunded)
+  - credits_used: 0 (50 - 50 = 0)
+  - local_after_screenshot_outside_public_repo: /glow-sandbox/ai_workspace/chang4_d2_evidence/d2_credits_after.png
+  - local_after_screenshot_sha256: 2a868242a1baa6c9fd11a11295f79d6b7a8d5cec2ae823c8af6bc3db90201763
+  - ss_established_9222_after: 0 (0 new TCP connections to main Chrome :9222)
+
+[5] OBSERVED ENGINEERING FINDINGS (FOR BOO / KIT)
+  1. D2 Chrome profile loaded an active extension (chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd/background.js + visible floating page widget); Google Flow explicitly warns that page-modifying extensions may trigger "unusual activity" blocks (fresh profile/reCAPTCHA score may also contribute).
+  2. Non-PRO secondary D2 account avatar uses `a[role="button"][aria-label^="Google Account:"]` rather than PRO `[role="button"][aria-label="Account details"]`.
+  3. glow-auto-v1 flow_runner._check_flow_runtime_errors scans `[role="alert"], .mat-mdc-snack-bar-label` and does not yet detect the inline project card "Failed / We noticed some unusual activity" (kaizen candidate for a future authorized glow-auto-v1 pass; 0 edits made to glow-auto-v1 here).
+
+verdict: PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_CREDITS_REFUNDED
+clip_generated: false
+credits_spent: 0

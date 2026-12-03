@@ -1,0 +1,18 @@
+=== S0.6a: Hostinger Static UI Live Check ===
+url: https://lightslategrey-crow-434157.hostingersite.com/glow-host/
+HTTP/2 200 
+date: Thu, 03 Dec 2026 06:41:56 GMT
+content-type: text/html
+vary: Accept-Encoding
+last-modified: Wed, 15 Nov 2023 05:13:20 GMT
+etag: W/"1b99-65545370-d5e0ce44b9b19938;;;"
+platform: hostinger
+panel: hpanel
+server: hcdn
+x-hcdn-request-id: 804d0a75f72a2d77a77d9d999bd0f15f-tok-edge4
+x-hcdn-cache-status: DYNAMIC
+x-hcdn-upstream-rt: 0.071
+
+--- title ---
+<title>GLOW Automation Host — Control Plane UI (v0.2.0)</title>
+verdict: PASS_LIVE_HTTP_200

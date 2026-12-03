@@ -1,6 +1,6 @@
 {
   "command_id": "BUILDER-CMD-GLOW-AUTO-CHANG4-20261203",
-  "generated_utc": "2026-12-03T06:08:28Z",
+  "generated_utc": "2026-12-03T06:42:51Z",
   "platform": "Ubuntu Linux",
   "branch": "feat/chang3-host-cloudflare",
   "starting_commit_sha": "9f14bba16fc016526d0418bb9a1cc14fc9f0f89f",
@@ -231,13 +231,40 @@
     "evidence": "evidence/chang4/s2_factory_mcp_seam.log"
   },
   "s3_flow_gemini_d2": {
-    "verdict": "STOPPED_AT_GATE",
-    "status_vi": "DỪNG: chờ Bòo đăng nhập D2",
-    "port_9223_status": "TOOL_OFFLINE",
-    "tcp_connections_to_9222": 0,
-    "profile_dir_stat": "700 2026-12-02 16:57:57 +0700 directory",
-    "credits_spent": 0,
-    "evidence": "evidence/chang4/s3_d2_gate_check.log"
+    "verdict": "PLATFORM_BLOCKED_UNUSUAL_ACTIVITY_0_CREDITS_REFUNDED",
+    "status_vi": "DỪNG TRUNG THỰC TẠI §3: D2 :9223 gắn CDP + nạp UI + chọn Veo 3.1 - Lite (10 credits) + upload start frame + bấm Generate 1 lần thành công; Google Flow chặn bằng cảnh báo 'Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues.' và đã hoàn 100% credit (50 -> 50, 0 credit tiêu thụ, 0 auto-retry).",
+    "isolation_verified": {
+      "pid_9223": 1598965,
+      "pid_9222": 4457,
+      "pid_9223_ne_pid_9222": true,
+      "profile_dir_mode": "700",
+      "resolver_matches_9223_json_version": true,
+      "tcp_connections_to_9222_before": 0,
+      "tcp_connections_to_9222_after": 0
+    },
+    "job_id": "chang4-d2-flow-clip-01",
+    "flow_project_url": "https://flow.google.com/u/0/project/805caec8-05cc-42ce-9690-3e2997972a17",
+    "ui_credit_quote_verified": "10 credits (<= 10 cap)",
+    "credit_balance_before": 50,
+    "credit_balance_after": 50,
+    "credits_used": 0,
+    "retries_after_generate": 0,
+    "clip_generated": false,
+    "blocker_message_exact": "Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues. Please visit the Help Center for more information. You will be refunded for this generation.",
+    "observed_engineering_findings": [
+      "Active Chrome extension detected in D2 profile (chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd/background.js + floating page widget); disabling extensions in D2 profile recommended before retrying.",
+      "Non-PRO 50-credit secondary account avatar uses a[role='button'][aria-label^='Google Account:'] instead of PRO [role='button'][aria-label='Account details'].",
+      "glow-auto-v1 flow_runner._check_flow_runtime_errors only scans [role='alert']/.mat-mdc-snack-bar-label and missed the inline Failed card (kaizen candidate for future authorized glow-auto-v1 pass; 0 edits made here)."
+    ],
+    "local_screenshots_outside_public_repo": {
+      "before_sha256": "5160ed4cac16299afd7add97c0bc7e88aad4ecd3659d4d981f318cd05f9e9d86",
+      "project_error_sha256": "457e185d71fdf78b43f079c1690c90ea95f4625805b5f37aef7f30e147bf9726",
+      "after_sha256": "2a868242a1baa6c9fd11a11295f79d6b7a8d5cec2ae823c8af6bc3db90201763"
+    },
+    "evidence": [
+      "evidence/chang4/s3_d2_gate_check.log",
+      "evidence/chang4/s3_d2_live_clip.log"
+    ]
   },
   "s4_workspace_adapter": {
     "verdict": "PASS",
@@ -286,7 +313,13 @@
     },
     "evidence": "evidence/chang4/s4_workspace_adapter_e2e.log"
   },
-  "hostinger_ui_status_s06a": "READY_WAITING_FOR_BOO_HPANEL_UPLOAD (chờ Bòo upload host-ui/dist/glow-auto-host-ui-v0.2.0.zip)",
+  "hostinger_ui_status_s06a": {
+    "verdict": "LIVE_HTTP_200",
+    "url": "https://lightslategrey-crow-434157.hostingersite.com/glow-host/",
+    "http_status": 200,
+    "title": "GLOW Automation Host — Control Plane UI (v0.2.0)",
+    "evidence": "evidence/chang4/s06a_hostinger_ui_live.log"
+  },
   "windows_companion_note": "BUILDER-CMD-GLOW-AUTO-CHANG4-WINDOWS-20261203 belongs exclusively on Bòo's Windows machine; no Windows .exe cross-build was attempted on Ubuntu Linux.",
   "non_regression_isolation": {
     "glow_auto_v1_head": "3a72d506da2e9d1ded79634b8d408472a0b15e0b",
@@ -344,6 +377,14 @@
     "evidence/chang4/s3_d2_gate_check.log": {
       "bytes": 928,
       "sha256": "8e0e67e208dc01e8151c6164fd35426eb33c260e40f9c14322f0d2c030e22f23"
+    },
+    "evidence/chang4/s3_d2_live_clip.log": {
+      "bytes": 4004,
+      "sha256": "6d8f0c51af156c10e83f43d867c671762a0a628728f8d7b3e3378e78fafb047e"
+    },
+    "evidence/chang4/s06a_hostinger_ui_live.log": {
+      "bytes": 571,
+      "sha256": "7ea1d84698b83bc04377053d2f298f1b856a0b0ae3ff54f3457b29910c82ff0e"
     },
     "evidence/chang4/s4_workspace_adapter_e2e.log": {
       "bytes": 4650,

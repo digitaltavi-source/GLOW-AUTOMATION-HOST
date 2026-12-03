@@ -1,7 +1,7 @@
 ========================================================================
 GLOW AUTO — CHẶNG 4 SUMMARY (Ubuntu Linux)
 Command ID : BUILDER-CMD-GLOW-AUTO-CHANG4-20261203
-Timestamp  : 2026-12-03T06:08:28Z
+Timestamp  : 2026-12-03T06:42:51Z
 Branch     : feat/chang3-host-cloudflare (base: 9f14bba -> new commit; NEVER main)
 Account    : vernon.luan84@gmail.com (f0bb98544055e7b6534d7c221cad25ee) | $0 Free | 0 card prompts
 Credits    : 0 spent across ALL steps (§0b, §1, §2, §3, §4)
@@ -31,17 +31,20 @@ Credits    : 0 spent across ALL steps (§0b, §1, §2, §3, §4)
   - PASS : Unmodified WO-SEAM-1 loopback server started ephemerally on 127.0.0.1:<port> (V3 has no always-on daemon), initialize -> tools/list (6) -> seam_probe OK -> seam_submit_job + replay (job_2921807f1ca74d31762aac15b5d7fff1) -> seam_job_status -> seam_get_receipt DONE (0 credits, sha256=731bc47c...).
   - Factory isolation: GLOW-VIDEO-V3 (a5b6553c) CLEAN, glow-flow-mcp-seam-sandbox (3d1e95e4) CLEAN.
 
-[5] §3 — FLOW/GEMINI VIA D2 (GATE CHECK)
-  - DỪNG : chờ Bòo đăng nhập D2 — :9223 TOOL_OFFLINE, 0 credits spent, 0 TCP connections to :9222.
+[5] §3 — FLOW/GEMINI VIA D2 (:9223 LIVE EXECUTION — 0 NET CREDITS SPENT)
+  - ISOLATION PASS : :9223 (pid=1598965) != :9222 (pid=4457), profile 700, _resolve_cdp_url matched 9223 ws URL, 0 established TCP connections to :9222 before & after.
+  - EXECUTION      : Opened Flow project 805caec8-05cc-42ce-9690-3e2997972a17, selected Video/Frames/16:9/Veo 3.1 - Lite/x1, verified UI quote '10 credits' (<=10 cap), uploaded start frame, clicked Generate ONCE (0 auto-retry).
+  - BLOCKER (HONEST): PLATFORM_BLOCKED — Google Flow returned 'Failed — We noticed some unusual activity. Note that browser extensions that modify the page may cause issues... You will be refunded for this generation.'
+  - CREDITS        : balance_before=50 -> balance_after=50 (credits_used=0, refunded). Observed extension chrome-extension://jnakhhjmpmoohbjgfccbccfoifnmbdjd/background.js inside D2 profile.
 
 [6] §4 — WORKSPACE ADAPTER (Ubuntu Workspace <-> Host Pull Queue, 0 credits)
   - PASS : Built zero-dep stdlib workspace_adapter/pull_worker.py + Four-Path tests/test_workspace_adapter.py (4/4 PASS under -B and -O -B).
   - Live E2E : job_1d9fa50a1cd76d0de3e54490 claimed by ubuntu-workspace-01 -> wrote 471B LF manifest at /glow-sandbox/ai_workspace/chang4_host_jobs/job_1d9fa50a1cd76d0de3e54490.manifest.json -> disk/REST/MCP fetch_result SHA-256 match (c11f938b...), 0 binary bytes over D1.
   - D1 Cleanup : C4_K2 revoked; C4_K1/C4_K2/C4_K3 all revoked -> 0 active keys remaining in glow-auto-host-db.
 
-[7] PENDING HUMAN / EXTERNAL GATES
-  - Hostinger Static UI (§0.6a): READY_WAITING_FOR_BOO_HPANEL_UPLOAD (chờ Bòo upload glow-auto-host-ui-v0.2.0.zip).
-  - Flow/Gemini D2 (§3): DỪNG — chờ Bòo mở & đăng nhập D2 trên :9223.
+[7] HOSTINGER UI (§0.6a) & REMAINING GATES
+  - Hostinger Static UI (§0.6a): LIVE HTTP/2 200 at https://lightslategrey-crow-434157.hostingersite.com/glow-host/ (<title>GLOW Automation Host — Control Plane UI (v0.2.0)</title>).
+  - Flow/Gemini D2 (§3): Recommend disabling extension jnakhhjmpmoohbjgfccbccfoifnmbdjd in D2 Chrome profile (or launching with --disable-extensions) before re-attempting the 10-credit clip.
   - Windows Companion: BUILDER-CMD-GLOW-AUTO-CHANG4-WINDOWS-20261203 runs exclusively on Bòo's Windows machine (no cross-build on Ubuntu).
-  - CHANG4_REPORT.json SHA-256: e482bf40885d70499ce4c7f26a61052f24f2ae172cde1c6fd66b9adc60b53b68 (14716 bytes)
+  - CHANG4_REPORT.json SHA-256: e5ae4333783ca0275a583de4a9d25bce656ff67f2ff3e083578079b2e2452bf4 (17339 bytes)
   - Claim Ceiling: TOOL_OBSERVED_LOCAL + LIVE_CLOUDFLARE_FREE_TELEMETRY (SELF_REVIEW != INDEPENDENT_AUDIT).
